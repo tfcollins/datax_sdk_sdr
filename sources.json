@@ -5,10 +5,10 @@
     "tick": {
       "repository": "tfcollins/tick",
       "branch": "main",
-      "revision": "c7bd6d659ca1e2c51b89264de105be42063cbb15",
+      "revision": "a7826ebc614ef16eab82c398c5f16a82359f488e",
       "path": "support.json",
       "private": true,
-      "why": "main after #49 (ADRV9361-Z7035 target, integration-artifacts rows) and #51"
+      "why": "main after #46 (completion/PPS liveness), #53 and #54 (ADRV9361-Z7035 timed GPIO validated by lablp-repeat-hil.yml)"
     },
     "vrt49": {
       "repository": "tfcollins/vrt49",
