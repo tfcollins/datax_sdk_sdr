@@ -4,11 +4,11 @@
 | `TIMED_COMMANDS` | integration artifacts | validated | integration artifacts |
 | `RX_ARM` | — | planned | — |
 | `TX_ARM` | — | — | — |
-| `STREAM_GATE` | — | validated | — |
+| `STREAM_GATE` | validated | validated | — |
 | `TIMESTAMPS` | — | validated | — |
-| `FASTLOCK_HOP` | integration artifacts | — | — |
+| `FASTLOCK_HOP` | validated | — | — |
 | `FHM_HOP` | — | validated | planned |
 | `MCS` | — | validated | — |
 | `PHASE_COHERENT` | — | — | — |
 | `NET_OFFLOAD_NIC` | — | validated | — |
-| `NET_OFFLOAD_SAMPLES` | integration artifacts | validated | — |
+| `NET_OFFLOAD_SAMPLES` | validated | validated | — |
