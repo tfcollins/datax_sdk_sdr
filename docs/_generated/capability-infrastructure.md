@@ -5,7 +5,7 @@
 | `RX_ARM` | — | planned | — |
 | `TX_ARM` | — | — | — |
 | `STREAM_GATE` | validated | validated | — |
-| `TIMESTAMPS` | — | validated | — |
+| `TIMESTAMPS` | validated | validated | — |
 | `FASTLOCK_HOP` | validated | — | — |
 | `FHM_HOP` | — | validated | planned |
 | `MCS` | — | validated | — |
