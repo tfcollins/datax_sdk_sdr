@@ -20,11 +20,6 @@
       }
     },
     "adrv9009-zc706": {
-      "TIMED_COMMANDS": {
-        "kind": "in-progress",
-        "reason": "Tick is hand-validated on this board; a repeat HIL workflow that loads it at runtime on place nemo is the open step",
-        "tracking": "https://tfcollins.github.io/tick/adrv9009-zc706-hop.html"
-      },
       "STREAM_GATE": {
         "kind": "deferred",
         "reason": "no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page)",

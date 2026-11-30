@@ -5,10 +5,10 @@
     "tick": {
       "repository": "tfcollins/tick",
       "branch": "main",
-      "revision": "a7826ebc614ef16eab82c398c5f16a82359f488e",
+      "revision": "2d9dd0b5c11da8f29e7d7b86f0234e1345f90233",
       "path": "support.json",
       "private": true,
-      "why": "main after #46 (completion/PPS liveness), #53 and #54 (ADRV9361-Z7035 timed GPIO validated by lablp-repeat-hil.yml)"
+      "why": "main after #55 and #56 (ADRV9009-ZC706 timed GPIO at a 50 MHz timebase, validated by zc706-repeat-hil.yml)"
     },
     "vrt49": {
       "repository": "tfcollins/vrt49",
