@@ -130,6 +130,7 @@ versions, how to run the suite, evidence). The per-repository view is :doc:`supp
    platform-adrv9009-zu11eg
    platform-adrv9009-zc706
    support-matrix
+   platform-parity
 
 .. toctree::
    :maxdepth: 2

@@ -104,6 +104,9 @@ def link_alive(url: str) -> str | None:
         return str(getattr(exc, "code", getattr(exc, "reason", exc)))
 
 
+WHOLE_SET_FRAGMENTS = ("capability-infrastructure.md", "platform-parity.md", "reproduce.md")
+
+
 def nightly(sources_path: Path, generated_dir: Path, token: str | None, now: datetime | None = None) -> Report:
     now = now or datetime.now(timezone.utc)
     sources = load_sources(sources_path)
@@ -119,8 +122,8 @@ def nightly(sources_path: Path, generated_dir: Path, token: str | None, now: dat
 
     fresh = render_fragments(manifests, vocab.load(), private_repositories=private_repositories)
     for name, text in fresh.items():
-        if name == "capability-infrastructure.md" and report.fetch_failures:
-            continue  # the capability table is only meaningful with every manifest present
+        if name in WHOLE_SET_FRAGMENTS and report.fetch_failures:
+            continue  # these tables are only meaningful with every manifest present
         committed_path = generated_dir / name
         committed = committed_path.read_text(encoding="utf-8") if committed_path.exists() else ""
         if committed != text:

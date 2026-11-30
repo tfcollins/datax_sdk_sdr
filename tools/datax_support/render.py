@@ -177,4 +177,9 @@ def render_fragments(
     out["support-by-platform.md"] = render_by_platform(ordered, voc, private_repositories)
     out["support-platforms.md"] = render_platform_rows(ordered, voc, private_repositories)
     out["capability-infrastructure.md"] = render_capabilities(ordered, voc)
+    from . import vocab
+    from .parity import render_parity, render_reproduce
+
+    out["platform-parity.md"] = render_parity(ordered, voc, vocab.parity())
+    out["reproduce.md"] = render_reproduce(ordered, voc, vocab.reproduce(), private_repositories)
     return out
