@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "reference": "adrv9009-zu11eg",
+  "note": "Feature parity against the reference board (roadmap P4: same timed API, differing only in hop mechanism and coherence). Every capability validated on the reference must be validated on each other platform or carry an exception here: kind not-applicable (the board cannot have it), equivalent (validated through another capability, named in 'by'), deferred (scheduled work, with a pointer), in-progress (open work that will claim it), or not-a-parity-target ('*': a development target for one stack). An exception a validated claim has overtaken renders STALE-EXCEPTION; a gap with no exception renders UNEXPLAINED. Both fail tools/tests/test_parity.py.",
+  "platforms": {
+    "adrv9361-z7035": {
+      "TIMESTAMPS": {
+        "kind": "in-progress",
+        "reason": "hopcap asserts the reference's gated VRT timestamp checks on this board; the claim lands with that PR. The packet after a PPS crossing in gapless capture is stamped 2.6-7.2 us short, tracked separately",
+        "tracking": "https://github.com/tfcollins/hopcap/pull/19"
+      },
+      "FHM_HOP": {
+        "kind": "equivalent",
+        "by": "FASTLOCK_HOP",
+        "reason": "the AD9361 hops through FastLock profile pin select, not Talise FHM; P4 allows a different hop mechanism"
+      },
+      "MCS": {
+        "kind": "not-applicable",
+        "reason": "one AD9361: there is no second transceiver to synchronize"
+      },
+      "NET_OFFLOAD_NIC": {
+        "kind": "deferred",
+        "reason": "a 10G Corundum NIC on the Zynq-7035 GTX lanes is roadmap P5, allowed to slip without blocking P4; samples already leave over the 1G SFP framer",
+        "tracking": "https://tfcollins.github.io/datax_sdk_sdr/roadmap.html"
+      }
+    },
+    "adrv9009-zc706": {
+      "TIMED_COMMANDS": {
+        "kind": "in-progress",
+        "reason": "Tick is hand-validated on this board; a repeat HIL workflow that loads it at runtime on place nemo is the open step",
+        "tracking": "https://tfcollins.github.io/tick/adrv9009-zc706-hop.html"
+      },
+      "STREAM_GATE": {
+        "kind": "deferred",
+        "reason": "no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page)",
+        "tracking": "https://tfcollins.github.io/datax_sdk_sdr/platform-adrv9009-zc706.html"
+      },
+      "TIMESTAMPS": {
+        "kind": "deferred",
+        "reason": "no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page)",
+        "tracking": "https://tfcollins.github.io/datax_sdk_sdr/platform-adrv9009-zc706.html"
+      },
+      "FHM_HOP": {
+        "kind": "deferred",
+        "reason": "the Talise FHM trigger still has to be routed from Tick to an ADRV9009 GPIO on FMC and RF-validated (Tick's ZC706 page lists the steps)",
+        "tracking": "https://tfcollins.github.io/tick/adrv9009-zc706-hop.html"
+      },
+      "MCS": {
+        "kind": "not-applicable",
+        "reason": "one ADRV9009: there is no second transceiver to synchronize"
+      },
+      "NET_OFFLOAD_NIC": {
+        "kind": "deferred",
+        "reason": "no Corundum or vrt49 network design targets this board; streaming stays on the DMA path",
+        "tracking": "https://tfcollins.github.io/datax_sdk_sdr/platform-adrv9009-zc706.html"
+      },
+      "NET_OFFLOAD_SAMPLES": {
+        "kind": "deferred",
+        "reason": "no Corundum or vrt49 network design targets this board; streaming stays on the DMA path",
+        "tracking": "https://tfcollins.github.io/datax_sdk_sdr/platform-adrv9009-zc706.html"
+      }
+    },
+    "ad9081-zcu102": {
+      "*": {"kind": "not-a-parity-target", "reason": "Tick's original development target and a vrt49 10G design; not an SDK board"}
+    },
+    "adrv9002-zcu102": {
+      "*": {"kind": "not-a-parity-target", "reason": "a vrt49 10G receive design only; not an SDK board"}
+    },
+    "fmcomms2-zcu102": {
+      "*": {"kind": "not-a-parity-target", "reason": "a vrt49 DMA framing design only; not an SDK board"}
+    },
+    "vcu118-daq3": {
+      "*": {"kind": "not-a-parity-target", "reason": "vrt49's 100G network design; no RF transceiver control, so not an SDK board"}
+    },
+    "pluto": {
+      "*": {"kind": "not-a-parity-target", "reason": "a Tick FastLock bring-up target for the AD936x; not an SDK board"}
+    },
+    "host": {
+      "*": {"kind": "not-a-parity-target", "reason": "software only: the host receive backends and the SDK core, validated without a board"}
+    }
+  }
+}

@@ -69,7 +69,14 @@ MANIFESTS = {"tick": TICK, "vrt49": VRT49, "libiio": LIBIIO}
 
 def test_render_writes_one_fragment_per_repo_plus_capability():
     out = render_fragments({"tick": TICK}, vocab.load())
-    assert set(out) == {"support-tick.md", "support-by-platform.md", "support-platforms.md", "capability-infrastructure.md"}
+    assert set(out) == {
+        "support-tick.md",
+        "support-by-platform.md",
+        "support-platforms.md",
+        "capability-infrastructure.md",
+        "platform-parity.md",
+        "reproduce.md",
+    }
 
 
 def test_render_row_links_evidence_and_marks_software_only():

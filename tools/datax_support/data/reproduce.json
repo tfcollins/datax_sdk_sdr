@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "note": "How to re-run the workflow behind each validated support row. Keys are '<project>/<workflow>' as the manifests name them; 'per_platform' overrides 'command' for one board. 'needs' says what the command needs beyond repository access. Commands only: no hosts, addresses or credentials. A validated row with no entry renders as NO-REPRODUCE and fails tools/tests/test_parity.py.",
+  "workflows": {
+    "tick/hardware.yml": {
+      "repository": "tfcollins/tick",
+      "command": "gh workflow run hardware.yml -R tfcollins/tick",
+      "needs": "the lab's self-hosted runner and the AD9081/ZCU102 place"
+    },
+    "tick/tron-repeat-hil.yml": {
+      "repository": "tfcollins/tick",
+      "command": "gh workflow run tron-repeat-hil.yml -R tfcollins/tick",
+      "needs": "the lab's self-hosted runner and place tron"
+    },
+    "tick/lablp-repeat-hil.yml": {
+      "repository": "tfcollins/tick",
+      "command": "gh workflow run lablp-repeat-hil.yml -R tfcollins/tick",
+      "needs": "the lab's self-hosted runner and place lablp"
+    },
+    "vrt49/hdl-corundum.yml": {
+      "repository": "tfcollins/vrt49",
+      "command": "gh workflow run hdl-corundum.yml -R tfcollins/vrt49",
+      "needs": "the lab's Vivado runner and place tron"
+    },
+    "vrt49/hdl-vivado.yml": {
+      "repository": "tfcollins/vrt49",
+      "command": "gh workflow run hdl-vivado.yml -R tfcollins/vrt49 -f scope=ooc+vcu118-roce",
+      "needs": "the lab's Vivado runner; this rebuilds the design, and the 600 s RoCEv2 soak is the manual procedure in the evidence page"
+    },
+    "vrt49/hw-test.yml": {
+      "repository": "tfcollins/vrt49",
+      "command": "gh workflow run hw-test.yml -R tfcollins/vrt49",
+      "needs": "the lab's self-hosted runner and a matching labgrid place"
+    },
+    "hopcap/hw-test.yml": {
+      "repository": "tfcollins/hopcap",
+      "command": "gh workflow run hw-test.yml -R tfcollins/hopcap -f xsa_url=URL -f xsa_sha256=SHA -f kernel_url=URL -f kernel_sha256=SHA -f dtb_url=URL -f dtb_sha256=SHA",
+      "needs": "the lab's self-hosted runner, place tron, and the boot-image URLs and hashes named in hopcap's docs/how-to/tron-nemo-runbook.md"
+    },
+    "hopcap/hw-test-adrv9361.yml": {
+      "repository": "tfcollins/hopcap",
+      "command": "gh workflow run hw-test-adrv9361.yml -R tfcollins/hopcap",
+      "needs": "the lab's self-hosted runner and place lablp"
+    },
+    "libdatax/hw-test.yml": {
+      "repository": "tfcollins/libdatax",
+      "per_platform": {
+        "adrv9009-zu11eg": "gh workflow run hw-test.yml -R tfcollins/libdatax -f place=tron",
+        "adrv9009-zc706": "gh workflow run hw-test.yml -R tfcollins/libdatax -f place=zc706",
+        "adrv9361-z7035": "gh workflow run hw-test.yml -R tfcollins/libdatax -f place=lablp"
+      },
+      "needs": "an owner dispatch on main: the public repository's lab runner refuses anything else"
+    },
+    "libdatax/ci.yml": {
+      "repository": "tfcollins/libdatax",
+      "command": "cmake -S . -B build -DDATAX_LIBIIO_SOURCE=../libiio -DDATAX_LIBIIO_BUILD=../libiio/build-emu && cmake --build build -j && ctest --test-dir build --output-on-failure",
+      "needs": "runs locally; the libiio fork built with -DWITH_EMU_BACKEND=ON -DWITH_IIOD_EMU=ON in ../libiio/build-emu"
+    },
+    "libiio/daqiri.yml": {
+      "repository": "tfcollins/libiio",
+      "command": "cmake -S . -B build -DWITH_TESTS=ON -DWITH_EMU_BACKEND=ON -DWITH_IIOD_EMU=ON && cmake --build build -j && ctest --test-dir build -L daqiri -j1 --output-on-failure",
+      "needs": "runs locally on the feature/daqiri-udp branch; no DAQIRI, CUDA or network needed"
+    }
+  }
+}

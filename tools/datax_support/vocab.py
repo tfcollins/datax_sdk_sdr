@@ -29,3 +29,15 @@ def load() -> dict:
 def schema() -> dict:
     """The JSON Schema for a support manifest."""
     return _read("schema.json")
+
+
+@lru_cache(maxsize=None)
+def parity() -> dict:
+    """Parity exceptions against the reference board (data/parity.json)."""
+    return _read("parity.json")
+
+
+@lru_cache(maxsize=None)
+def reproduce() -> dict:
+    """How to re-run the workflow behind each validated row (data/reproduce.json)."""
+    return _read("reproduce.json")

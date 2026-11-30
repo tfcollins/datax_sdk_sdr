@@ -62,3 +62,5 @@ validation is software-only says so in its status cell. Tier names
 the highest test tier that ran for the row; status names what it
 proved. The capability-level view of the same data sits under the
 matrix in {doc}`api-object-model`.
+How each board compares with the reference board, and the command that
+re-runs every validated row, are on {doc}`platform-parity`.
