@@ -4,11 +4,6 @@
   "note": "Feature parity against the reference board (roadmap P4: same timed API, differing only in hop mechanism and coherence). Every capability validated on the reference must be validated on each other platform or carry an exception here: kind not-applicable (the board cannot have it), equivalent (validated through another capability, named in 'by'), deferred (scheduled work, with a pointer), in-progress (open work that will claim it), or not-a-parity-target ('*': a development target for one stack). An exception a validated claim has overtaken renders STALE-EXCEPTION; a gap with no exception renders UNEXPLAINED. Both fail tools/tests/test_parity.py.",
   "platforms": {
     "adrv9361-z7035": {
-      "TIMESTAMPS": {
-        "kind": "in-progress",
-        "reason": "hopcap asserts the reference's gated VRT timestamp checks on this board; the claim lands with that PR. The packet after a PPS crossing in gapless capture is stamped 2.6-7.2 us short, tracked separately",
-        "tracking": "https://github.com/tfcollins/hopcap/pull/19"
-      },
       "FHM_HOP": {
         "kind": "equivalent",
         "by": "FASTLOCK_HOP",
