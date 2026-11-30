@@ -27,11 +27,13 @@ Timed control is not available on it yet. Labgrid place: `nemo`.
   loopback has I and Q exchanged and unit gain, the same framer loopback as
   the ZU11EG. Evidence:
   [libdatax docs/evidence/ci/2026-11-23-zc706](https://github.com/tfcollins/libdatax/blob/main/docs/evidence/ci/2026-11-23-zc706/README.md).
-- **Tick on this board (integration artifacts).** Tick's scheduler was built
-  into `projects/adrv9009/zc706` and validated by hand: the driver probed, the
-  measured timebase was 99.9975 MHz, and the timed-GPIO staircase executed on
-  exact ticks. No CI workflow targets it, so the row stays at *integration
-  artifacts*. The Talise FHM hop on this board is *planned* in tick. See Tick's
+- **Tick on this board (validated).** Tick's scheduler is built into
+  `projects/adrv9009/zc706` on a 50 MHz PL timebase (100 MHz did not close
+  timing on this Zynq-7000 part). Tick's `zc706-repeat-hil.yml` loads the
+  bitstream at runtime on stock Kuiper on place `nemo` and checks finite
+  repeats on exact ticks, so timed GPIO is *validated* here. The runtime load
+  resets the ADRV9009 JESD link, so the workflow tests the scheduler only. The
+  Talise FHM hop on this board is still *planned* in tick. See Tick's
   [ADRV9009 on ZC706](https://tfcollins.github.io/tick/adrv9009-zc706-hop.html)
   page.
 - libdatax's timed control (P3a) has not run here. The stock PL has no Tick,

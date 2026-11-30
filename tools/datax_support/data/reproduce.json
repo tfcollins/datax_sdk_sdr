@@ -17,6 +17,11 @@
       "command": "gh workflow run lablp-repeat-hil.yml -R tfcollins/tick",
       "needs": "the lab's self-hosted runner and place lablp"
     },
+    "tick/zc706-repeat-hil.yml": {
+      "repository": "tfcollins/tick",
+      "command": "gh workflow run zc706-repeat-hil.yml -R tfcollins/tick",
+      "needs": "the lab's self-hosted runner and place nemo"
+    },
     "vrt49/hdl-corundum.yml": {
       "repository": "tfcollins/vrt49",
       "command": "gh workflow run hdl-corundum.yml -R tfcollins/vrt49",

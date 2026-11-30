@@ -20,6 +20,7 @@
 | ADRV9009-ZU11EG / ADRV2CRR-FMC | VITA 49.2 over UDP, 10G | vrt49 | `hdl-corundum.yml` | `gh workflow run hdl-corundum.yml -R tfcollins/vrt49` (the lab's Vivado runner and place tron; collaborators only) |
 | ADRV9009 / ZC706 | immediate RX streaming | libdatax | `hw-test.yml` | `gh workflow run hw-test.yml -R tfcollins/libdatax -f place=zc706` (an owner dispatch on main: the public repository's lab runner refuses anything else) |
 | ADRV9009 / ZC706 | immediate TX streaming | libdatax | `hw-test.yml` | `gh workflow run hw-test.yml -R tfcollins/libdatax -f place=zc706` (an owner dispatch on main: the public repository's lab runner refuses anything else) |
+| ADRV9009 / ZC706 | timed GPIO | tick | `zc706-repeat-hil.yml` | `gh workflow run zc706-repeat-hil.yml -R tfcollins/tick` (the lab's self-hosted runner and place nemo; collaborators only) |
 | ADRV9361-Z7035 | AD936x fastlock hop | hopcap | `hw-test-adrv9361.yml` | `gh workflow run hw-test-adrv9361.yml -R tfcollins/hopcap` (the lab's self-hosted runner and place lablp) |
 | ADRV9361-Z7035 | stream gate | hopcap | `hw-test-adrv9361.yml` | `gh workflow run hw-test-adrv9361.yml -R tfcollins/hopcap` (the lab's self-hosted runner and place lablp) |
 | ADRV9361-Z7035 | immediate RX streaming | libdatax | `hw-test.yml` | `gh workflow run hw-test.yml -R tfcollins/libdatax -f place=lablp` (an owner dispatch on main: the public repository's lab runner refuses anything else) |

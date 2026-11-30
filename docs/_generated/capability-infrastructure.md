@@ -1,7 +1,7 @@
 | Capability | ADRV9361-Z7035 | ADRV9009-ZU11EG / ADRV2CRR-FMC | ADRV9009 / ZC706 |
 |---|---|---|---|
 | `Streaming (immediate)` | validated | validated | validated |
-| `TIMED_COMMANDS` | validated | validated | integration artifacts |
+| `TIMED_COMMANDS` | validated | validated | validated |
 | `RX_ARM` | — | planned | — |
 | `TX_ARM` | — | — | — |
 | `STREAM_GATE` | validated | validated | — |
