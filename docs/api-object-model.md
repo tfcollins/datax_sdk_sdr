@@ -175,7 +175,8 @@ and the P5/P6 network rows have validated infrastructure, `STREAM_GATE`
 and `TIMESTAMPS` on the VRT path only, `RX_ARM` is planned and
 `PHASE_COHERENT` has none yet; on the Z7035, `TIMED_COMMANDS`,
 `FASTLOCK_HOP`, `STREAM_GATE`, `TIMESTAMPS` and the 1G sample path are
-validated through Tick and hopcap, with no DMA-path gate. On the ZC706
+validated through Tick and hopcap; the VRT path is this board's timed-streaming
+path (#13), so no DMA-path gate is planned. On the ZC706
 `TIMED_COMMANDS` is validated through Tick and `FHM_HOP` is planned.
 The table below is the current rendering.
 A cell flips only when both the infrastructure row and the SDK suite

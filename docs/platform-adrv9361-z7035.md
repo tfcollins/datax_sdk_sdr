@@ -178,12 +178,14 @@ What is still open (tracked as #12-#14):
 
 1. RF-measured fastlock settle (REQ-TEST-031) with scope or spectrum
    evidence (#12).
-2. A DMA-path timestamp tagger and Tick-driven gate (the ZU11EG's P3b
-   mechanism; `data_offload` `sync_ext` only where the design has one), so
-   the DMA path has the same `RX_ARM`/`TX_ARM`/`STREAM_GATE`/`TIMESTAMPS`
-   semantics as the ZU11EG — or a decision that the VRT framer path is the SDK's
-   streaming path on this board (#13). hopcap's gating and timestamps run on
-   the VRT path only.
+2. **Decided 2026-12-01 (#13): the VRT framer path is the SDK's timed-streaming
+   path on this board.** `STREAM_GATE` and `TIMESTAMPS` are already validated
+   there (hopcap #16, #19), so no DMA-path timestamp tagger or Tick-driven DMA
+   gate (the ZU11EG's P3b mechanism) is built for the Z7035. Untimed streaming
+   stays on the DMA path. Timed streams are limited to what the 1G SFP VRT link
+   carries (see the 10G offload path below). What is left is item 4's
+   libdatax leg on a Tick+VRT image. Reversible: the DMA-path tagger remains
+   possible later.
 3. An external PPS route for `pps_in` (#14). The hopcap image times the VRT
    stream from a PPS generated in the fabric.
 4. A libdatax image and `hw-test.yml` leg with Tick on this board, so the P3a
@@ -224,5 +226,6 @@ at P2 (validated); `TIMED_COMMANDS`/`RX_ARM`/`TX_ARM`/`STREAM_GATE`/`TIMESTAMPS`
 `PHASE_COHERENT` are structurally n/a (single chip). Infrastructure
 status per row is in {doc}`support-matrix`: `TIMED_COMMANDS`,
 `FASTLOCK_HOP`, `STREAM_GATE` and `TIMESTAMPS` infrastructure is *validated*
-(Tick and hopcap; the gate and timestamps on the VRT path); the DMA-path gate
-and timestamp tagger have no infrastructure yet.
+(Tick and hopcap; the gate and timestamps on the VRT path, which is this
+board's timed-streaming path, #13); no DMA-path gate or timestamp tagger is
+planned.
