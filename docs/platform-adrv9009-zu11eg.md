@@ -71,6 +71,18 @@ path, and the hopcap application.
   SigMF with sample-exact VRT timestamps. Runs nightly. Evidence:
   [first tron run](https://tfcollins.github.io/hopcap/reports/2026-10-23-tron-first-run.html),
   [VRT timestamps](https://tfcollins.github.io/hopcap/reports/2026-10-25-tron-vrt-timestamps.html).
+- **P3b timed streams on the `timed-dma` image (built, not yet in the matrix).**
+  libdatax's P3b suite ran on `tron` on 2026-11-24: timed capture with block-0
+  hardware timestamps, TX and RX `start_at` aligned to the same Tick edge
+  (first-sample offset 110 ±1 samples over 10 runs on the first image), a
+  TX gated burst, and chip B's timed tunes; 33 of 33 tests passed on the
+  second boot of the image with Tick on `core_clk_a` (122.88 MHz, so one tick
+  is two RX samples at 245.76 MSPS). Gated-burst edges land a constant 7 frames
+  early (`tx_gate_edge_offset_frames` in `images.json`). The loopback offset moved by one JESD multiframe
+  between two boots (#41). This image is dispatch-only (`image=timed-dma`),
+  and the matrix rows flip at P3b phase exit (#37, #38). Source:
+  libdatax PRs [#25](https://github.com/tfcollins/libdatax/pull/25) and
+  [#26](https://github.com/tfcollins/libdatax/pull/26).
 - Related, in progress elsewhere: mainlining-quality `mqnic` driver work
   (netdev/NAPI/devlink/PTP) in the corundum-zcu102-fmcomms2 effort. The
   SDK plans against that driver for the NIC-as-control-plane use; the
@@ -85,7 +97,8 @@ table, is in libdatax
 
 1. **Images.** This board does not run a stock Kuiper image for SDK work. It
    runs one of two boot sets (bitstream, `psu_init.tcl`, kernel `Image`,
-   `system.dtb`) pinned by SHA-256 in libdatax `tests/hardware/images.json`:
+   `system.dtb`) pinned by SHA-256 in libdatax `tests/hardware/images.json`
+   (a third, `timed-dma`, is described under P3b below):
    `stock` (HDL `main` `085a6ed7` PL with the Kuiper 2023_R2 kernel and
    device tree) for streaming, and `hopcap-sfp` (hopcap `ac07d56`, XSA
    `6292e762`: Tick, the FHM trigger and the Tick PPS selector) for timed
@@ -100,11 +113,14 @@ table, is in libdatax
    job boots each image in turn, verifies its hashes, runs the suite and powers
    the board off.
 4. **Run by hand.** Boot an image, set `DATAX_HW_URI=ip:<board>` and
-   `DATAX_HW_IMAGE=stock` or `hopcap-sfp`, then run
+   `DATAX_HW_IMAGE=stock`, `hopcap-sfp` or `timed-dma`, then run
    `python -m pytest tests/hardware`.
 5. **Expected result.** On `stock`, streaming passes and timed control skips.
    On `hopcap-sfp`, timed control and RX pass, and TX skips, because TX DMA
-   feeds vrt49's deframer on that image.
+   feeds vrt49's deframer on that image. `timed-dma` runs the P2, P3a and P3b
+   suites with nothing skipped; dispatch it with
+   `gh workflow run hw-test.yml -R tfcollins/libdatax -f place=tron -f image=timed-dma`
+   (the default `image=both` boots only `stock` and `hopcap-sfp`).
 6. **Never reprogram the PL at runtime.** It kills the JESD links; reboot with
    the other image instead.
 
@@ -124,14 +140,14 @@ Of the acceptance ladder the SDK asked for, driver probe, timed GPIO
 and the scheduler-triggered Talise FHM hop are passed; the evidence is
 linked above and summarised in {doc}`support-matrix`. Timed capture
 with tick-exact timestamps exists only on the VRT path (hopcap's
-timestamps come from the vrt49 framer, not from a Tick tagger on the
-DMA path). What remains: the P3b DMA gate (Tick `STREAM_GATE` driving a
+timestamps come from the vrt49 framer; the Tick tagger on the DMA path
+is the `timed-dma` image's). The P3b DMA gate (Tick `STREAM_GATE` driving a
 fabric gate in front of `util_cpack` and after `axi_tx_fifo`) and the
-oneshot tagger on RX block 0, if the SDK keeps a DMA streaming path on
-this board, the scope-evidence
-staircase against PPS (REQ-TEST-023) that Tick's `tron` suite does not
-yet produce. Exposing the scheduler, FHM hops, PPS time and MCS
-through `libdatax` is done (P3a); the DMA-path pieces are P3b
+oneshot tagger on RX block 0 are built into that image and pass libdatax's
+suite on `tron` (see above). What remains: P3b phase exit (matrix flip,
+runbook), and the scope-evidence staircase against PPS (REQ-TEST-023)
+that Tick's `tron` suite does not yet produce. Exposing the scheduler, FHM
+hops, PPS time and MCS through `libdatax` is done (P3a)
 ({doc}`roadmap`).
 
 ## Network and sample plane (delivered by vrt49, exercised by hopcap)
@@ -166,8 +182,9 @@ variant + coexistence); `NET_OFFLOAD_SAMPLES` at P6. `FASTLOCK_HOP` is
 n/a (no AD936x). Infrastructure status per row is in
 {doc}`support-matrix`: `TIMED_COMMANDS` and `FHM_HOP` are validated;
 `STREAM_GATE` and `TIMESTAMPS` are validated on the VRT path through
-hopcap; `RX_ARM`/`TX_ARM` on the DMA path (P3b plans the DMA gate; no `data_offload`), `MCS` and `PHASE_COHERENT`
-have no infrastructure row yet. libdatax P3a adds `timed-gpio`,
+hopcap; `RX_ARM`/`TX_ARM` on the DMA path are P3b (the DMA gate; no `data_offload`;
+built, matrix rows not flipped), and `PHASE_COHERENT` has no infrastructure
+row yet. libdatax P3a adds `timed-gpio`,
 `fhm-hop`, `sdk-timed` and `mcs` rows for this board (validated by
 `hw-test.yml`); `MCS` is verification only and `PHASE_COHERENT` is
 unreachable on the current device tree.

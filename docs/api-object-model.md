@@ -153,11 +153,11 @@ Capabilities by platform *and phase* — the phase gates are defined in the
 | Capability | ADRV9361-Z7035 | ADRV9009-ZU11EG | ADRV9009 / ZC706 |
 |---|---|---|---|
 | Streaming (immediate) | P2 — done (validated 2026-11-23) | P2 — done (validated 2026-11-11) | P2 — done (validated 2026-11-23) |
-| `TIMED_COMMANDS` | P4 — Tick in vrt49's 1G SFP design, RF settle open | P3a — done 2026-11-06 (libdatax on Tick) | no phase (no Tick in the stock PL) |
-| `RX_ARM` / `TX_ARM` | P4 | P3b — DMA gate (Tick `STREAM_GATE` level), not `data_offload` | no phase |
-| `STREAM_GATE` | P4 | P3b (DMA gate; TX gating, RX start-only) | no phase |
-| `TIMESTAMPS` | P4 | P3b (oneshot tagger on RX block 0 of each release) | no phase |
-| `FASTLOCK_HOP` | P4 | — (n/a) | — (n/a) |
+| `TIMED_COMMANDS` | P4 — Tick timed GPIO validated on `lablp`; libdatax timed control not run, RF settle open | P3a — done 2026-11-06 (libdatax on Tick) | no libdatax phase (Tick's timed GPIO is validated on it, but the stock SDK image has no Tick) |
+| `RX_ARM` / `TX_ARM` | P4 | P3b — DMA gate (Tick `STREAM_GATE` level), not `data_offload`; built, `tron` suite 33/33, flips at S5 | no phase |
+| `STREAM_GATE` | P4 — hop-gated capture validated on the VRT path (hopcap) | P3b (DMA gate; TX gating, RX start-only); built, flips at S5 | no phase |
+| `TIMESTAMPS` | P4 — VRT timestamps validated (hopcap); DMA path open | P3b (oneshot tagger on RX block 0 of each release); built, flips at S5 | no phase |
+| `FASTLOCK_HOP` | P4 — Tick-timed hop validated in hopcap's adrv9361 image | — (n/a) | — (n/a) |
 | `FHM_HOP` | — (n/a) | P3a — done, chip A (chip B in P3b, once the map names it) | no phase (needs Tick and the FHM trigger) |
 | `MCS` | — (single chip) | P3a — done, verification of the boot-time sequence | — (single chip) |
 | `PHASE_COHERENT` | — | false until the device tree enables RF PLL phase sync | — (single chip) |
@@ -170,11 +170,14 @@ applicable; "no phase" = possible on the silicon but no roadmap phase
 targets it (the ZC706 is a streaming board: {doc}`platform-adrv9009-zc706`). Full API parity between the two boards is the P4 exit
 milestone. The **infrastructure** behind each cell — what tick, vrt49
 and hopcap prove today — is tracked per repository in
-{doc}`support-matrix`: on the ZU11EG, `TIMED_COMMANDS`, `FHM_HOP` and
-the P5/P6 network rows have validated infrastructure, `STREAM_GATE`
-and `TIMESTAMPS` on the VRT path only, and `RX_ARM`/`TX_ARM`, `MCS`
-and `PHASE_COHERENT` have none yet; on the Z7035, `TIMED_COMMANDS` and
-`FASTLOCK_HOP` are at integration artifacts and the rest is planned.
+{doc}`support-matrix`: on the ZU11EG, `TIMED_COMMANDS`, `FHM_HOP`, `MCS`
+and the P5/P6 network rows have validated infrastructure, `STREAM_GATE`
+and `TIMESTAMPS` on the VRT path only, `RX_ARM` is planned and
+`PHASE_COHERENT` has none yet; on the Z7035, `TIMED_COMMANDS`,
+`FASTLOCK_HOP`, `STREAM_GATE`, `TIMESTAMPS` and the 1G sample path are
+validated through Tick and hopcap, with no DMA-path gate. On the ZC706
+`TIMED_COMMANDS` is validated through Tick and `FHM_HOP` is planned.
+The table below is the current rendering.
 A cell flips only when both the infrastructure row and the SDK suite
 (REQ-TEST-042) are green.
 

@@ -51,7 +51,7 @@ loopback part on both.
 
 ## P3 — Timed control, ADRV9009-ZU11EG
 
-**Status: P3a done (2026-11-06); P3b next.** P3 is split in two (design:
+**Status: P3a done (2026-11-06); P3b built and green on `tron`, phase exit (S5) pending.** P3 is split in two (design:
 libdatax `docs/superpowers/specs/2026-11-05-libdatax-p3a-timed-control-design.md`).
 **P3a** exposes what tron's existing fabric already does: the scheduler (timed
 GPIO, completions, events), FHM timed tunes on chip A, device time with a PPS
@@ -67,6 +67,26 @@ chip-B FHM trigger) and then
 and gated-burst items move there. Open for either half: REQ-TEST-031 settle and
 REQ-TEST-032 phase-coherence measurements need RF cabling on `tron`.
 
+P3b state on 2026-11-30 (stages are issues under #28):
+
+- **S3, libdatax on a fake Tick: merged** (libdatax #24, 2026-11-24).
+  `start_at` for RX and TX, block-0 hardware timestamps with derived later
+  blocks, TX stream gating and chip-B timed tunes, tested without a board.
+- **S4, hardware suite on `tron`: merged** (libdatax #25 and #26,
+  2026-11-24). The `timed-dma` boot set is hopcap's `p3b-timed-dma` profile.
+  The first image clocked Tick from the PS clock, and the converter clock
+  drifted against it by about 9-11 ppm (#40). The owner took option 1: #26
+  rebuilt the image with Tick on `core_clk_a` (HMC7044 channel 6, 122.88 MHz).
+  The drift is gone, and gated-burst edges land a constant 7 frames early,
+  which the suite pins as `tx_gate_edge_offset_frames`. On `tron` the suite
+  passed 33 of 33 on the second boot of that image (libdatax #26, comment of
+  2026-11-24).
+- **Not done yet:** `timed-dma` is not in the scheduled `hw-test.yml` set and
+  libdatax's `docs/hardware.md` still marks the image not yet validated. The
+  matrix flip, the ZU11EG runbook and the platform-page update are S5 (#37,
+  #38). Open follow-ups: RX mid-stream gating (#39), and the loopback offset
+  moving by one JESD multiframe (32 frames) between boots (#41).
+
 The timed API surface (`start_at`, scheduler, FHM hops, MCS) on `tron`.
 Both gates this phase once carried are satisfied: Tick is validated on
 `tron` and the `hdl_2026_r1` regression is resolved
@@ -79,9 +99,13 @@ artifacts (REQ-TEST-023); ZU11EG matrix row flips to P3 capabilities.
 ## P4 — Tick on ADRV9361-Z7035 · full parity milestone
 
 Tick and a fastlock hop controller already ship inside vrt49's 1G SFP
-design for this board; the remaining work is listed on
-{doc}`platform-adrv9361-z7035` (RF-measured settle, DMA-path gates and
-timestamps, PPS route, runbook). **Exit**: REQ-TEST-022 + REQ-TEST-031
+design for this board. Since 2026-11-26 the Tick-timed FastLock hop, the
+hop-gated VRT capture and (2026-11-30) sample-exact VRT timestamps are
+*validated* on `lablp` by hopcap's `hw-test-adrv9361.yml`, and Tick's own
+timed GPIO by `lablp-repeat-hil.yml`. What remains is listed on
+{doc}`platform-adrv9361-z7035`: libdatax timed control on this board,
+RF-measured settle, DMA-path gates and timestamps, PPS route, runbook.
+**Exit**: REQ-TEST-022 + REQ-TEST-031
 on the Z7035 — at which point **both boards expose the same timed
 API**, differing only in hop mechanism and coherence capabilities.
 

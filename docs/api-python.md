@@ -140,7 +140,7 @@ with datax.Context("ip:z7035.local") as ctx:
     sched.wait_all()                          # every hop confirmed on time
 ```
 
-### Timed start, timestamps and gating (planned P3b)
+### Timed start, timestamps and gating (P3b)
 
 `rx.start_at(t)` / `tx.start_at(t)` take device time. `recv()` keeps
 returning `(samples, BlockInfo)`; `BlockInfo` carries `timestamp_ticks`,

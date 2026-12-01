@@ -22,8 +22,9 @@ functions, not a register playground.
    every public API appears here before it is implemented (see
    :doc:`requirements-documentation`). The SDK core, ``libdatax``, exists:
    immediate streaming (P2) is validated on three boards and timed control
-   (P3a) on the ADRV9009-ZU11EG. Timed streams (P3b) and later phases are
-   planned (:doc:`roadmap`).
+   (P3a) on the ADRV9009-ZU11EG. Timed streams (P3b) are built and pass
+   libdatax's hardware suite on the ZU11EG, with the matrix rows still to
+   flip; later phases are planned (:doc:`roadmap`).
 
 The gap this fills
 ------------------
@@ -62,18 +63,20 @@ Supported targets
        timed GPIO, FHM timed tunes, device time and MCS verification.
        See :doc:`platform-adrv9009-zu11eg`.
    * - ADRV9361-Z7035 on ADRV1CRR-FMC (``lablp``)
-     - Integration artifacts
+     - **Validated**
      - **Validated**: streaming
-     - vrt49 1G SFP design with the vendored Tick scheduler and a
-       fastlock hop controller; control and transport qualified on
-       hardware, RF-measured hop settling unresolved. libdatax streams on
-       the stock Kuiper image. See :doc:`platform-adrv9361-z7035`.
+     - Tick timed GPIO, the Tick-timed AD936x FastLock hop, hop-gated
+       VITA 49.2 capture over 1G and sample-exact VRT timestamps are
+       validated on silicon (Tick and hopcap CI); RF-measured hop settling
+       is still open. libdatax streams on the stock Kuiper image; its timed
+       control has not run here. See :doc:`platform-adrv9361-z7035`.
    * - ADRV9009 on ZC706 (``nemo``)
-     - Integration artifacts
+     - **Validated** (timed GPIO)
      - **Validated**: streaming
-     - libdatax streams on the stock Kuiper image; Tick's scheduler was
-       validated on it by hand, with no CI. No timed control yet. See
-       :doc:`platform-adrv9009-zc706`.
+     - libdatax streams on the stock Kuiper image. Tick's scheduler timed
+       GPIO is validated in CI at a 50 MHz timebase (``zc706-repeat-hil.yml``);
+       the Talise FHM hop is planned. libdatax timed control has not run
+       here. See :doc:`platform-adrv9009-zc706`.
    * - AD9081-FMCA-EBZ on ZCU102 (``mini2``)
      - Validated (Tick)
      - Not an SDK target (no libdatax device family)
