@@ -114,6 +114,48 @@ vrt49's [Tick hop tutorial](https://github.com/tfcollins/vrt49/blob/main/doc/sou
    `ec8bf30` and later reconnect a console that drops then; libdatax pins it.
    An older pin fails the first boot with "Broken pipe".
 
+### Runbook: Tick and hopcap (bitstream loaded at runtime)
+
+Tick's timed GPIO and hopcap's FastLock hop with gated VRT capture use their
+own bitstreams. Neither writes the SD card: the board boots stock Kuiper, and
+the session loads the PL at runtime through the FPGA manager. The AD9361 has
+no JESD link, so a runtime load is safe on this board (unlike the ZU11EG).
+`adi-lg --power-down` afterwards returns the board to stock Kuiper.
+
+1. **Known-good versions.**
+   - ADI HDL `hdl_2026_r1`, Vivado 2025.1 (both workflows build on the lab
+     runner).
+   - Tick runs at 50 MHz in the PL: 100 MHz does not close timing on this
+     part with retained-slot repeats.
+   - Kernel `6.1.70-284114-g2e8908932dfd`, the stock Kuiper 2023_R2_P1
+     kernel. Modules are cross-built against an ADI Linux `2023_r2_p1`
+     checkout with the committed Kuiper config
+     (`ci/lablp/kuiper-2023_r2_p1-zynq-adrv9361-z7035.config.gz` in tick).
+     A vermagic mismatch is refused at load.
+   - The `.bin` the FPGA manager loads is the bootgen byte-swapped image of
+     the bitstream.
+2. **Tick alone** (`lablp-repeat-hil.yml`). It loads the bitstream with
+   `scripts/lablp_tick_runtime_load.sh`, then runs the finite-repeat test and
+   the `CTRL_IN[3:1]` readback (`scripts/lablp_ctrl_in_check.py`). Steps and
+   pin mapping:
+   [Tick on the ADRV9361-Z7035](https://tfcollins.github.io/tick/adrv9361z7035-tick.html).
+3. **hopcap** (`hw-test-adrv9361.yml`, three cold boots by default). It sets
+   AD9517 OUT4 to 125 MHz, loads the PL, applies the overlay, loads the Tick
+   and vrt49 modules, and restarts `iiod`. It then runs the FastLock plan and
+   checks every hop against its Tick timestamp and the VRT timestamps. Steps:
+   [Run on the ADRV9361-Z7035](https://tfcollins.github.io/hopcap/how-to/adrv9361-lablp.html).
+4. **Expected result.**
+   - Tick: the repeat test and 8/8 `CTRL_IN` codes executed with zero skew.
+   - hopcap: every hop lands 1–15 µs after its Tick timestamp (2.2–13.4 µs
+     measured), and gated VRT timestamps are sample-exact.
+   - The gapless post-PPS short step is report-only
+     ([hopcap#20](https://github.com/tfcollins/hopcap/issues/20)).
+5. **Evidence.**
+   - [hop timing report](https://tfcollins.github.io/hopcap/reports/2026-11-26-lablp-hop-timing.html)
+   - [VRT timestamps report](https://tfcollins.github.io/hopcap/reports/2026-11-30-lablp-vrt-timestamps.html)
+   - the passing runs listed on {doc}`platform-parity` and in tick's and
+     hopcap's CI on `main`.
+
 ## Reproduce
 
 All three run on place `lablp` through the lab's self-hosted runner and labgrid.
@@ -132,7 +174,7 @@ run takes hours, not minutes.
 
 ## Remaining work (roadmap P4)
 
-What is still open (tracked as #12-#15):
+What is still open (tracked as #12-#14):
 
 1. RF-measured fastlock settle (REQ-TEST-031) with scope or spectrum
    evidence (#12).
@@ -146,8 +188,8 @@ What is still open (tracked as #12-#15):
    stream from a PPS generated in the fabric.
 4. A libdatax image and `hw-test.yml` leg with Tick on this board, so the P3a
    timed suite can run here.
-5. The runbook (REQ-DOC-004, #15). This page and hopcap's how-to are the
-   current substitute.
+5. Runbook (REQ-DOC-004): done. See [Runbook](#runbook) above, which covers both
+   the stock-image SDK flow and the runtime-loaded Tick and hopcap images.
 
 Acceptance criteria (traced in {doc}`requirements-test`):
 
