@@ -35,7 +35,7 @@ issue "support matrix: drift/red". The design is
   time) is software-validated against the libiio emulator; immediate
   streaming (P2) is validated on the ADRV9009-ZU11EG, the ADRV9009/ZC706
   and the ADRV9361-Z7035, and timed control (P3a) on the ZU11EG, by its
-  `hw-test.yml`. <https://github.com/tfcollins/libdatax>
+  `hw-test.yml`. <https://github.com/tfcollinsinc/libdatax>
 - **hopcap** — composite application on the ADRV9009-ZU11EG:
   Tick-timed Talise FHM hop with hardware-gated VRT49 capture over
   QSFP. <https://tfcollins.github.io/hopcap/>

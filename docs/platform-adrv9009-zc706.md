@@ -28,7 +28,7 @@ validated on it separately. Labgrid place: `nemo`.
   TX, start/stop cycles, and digital loopback bit-exact on ch0 and ch1. The
   loopback has I and Q exchanged and unit gain, the same framer loopback as
   the ZU11EG. Evidence:
-  [libdatax docs/evidence/ci/2026-11-23-zc706](https://github.com/tfcollins/libdatax/blob/main/docs/evidence/ci/2026-11-23-zc706/README.md).
+  [libdatax docs/evidence/ci/2026-11-23-zc706](https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-23-zc706/README.md).
 - **Tick on this board (validated).** Tick's scheduler is built into
   `projects/adrv9009/zc706` on a 50 MHz PL timebase (100 MHz did not close
   timing on this Zynq-7000 part). Tick's `zc706-repeat-hil.yml` loads the
@@ -45,7 +45,7 @@ validated on it separately. Labgrid place: `nemo`.
 
 The step-by-step version, with the exact commands and the known-good versions
 table, is in libdatax
-[docs/hardware.md](https://github.com/tfcollins/libdatax/blob/main/docs/hardware.md)
+[docs/hardware.md](https://github.com/tfcollinsinc/libdatax/blob/main/docs/hardware.md)
 ("ADRV9009 on ZC706").
 
 1. **Image.** Kuiper 2023_R2_P1 on the ZC706's SD card. Set up its boot

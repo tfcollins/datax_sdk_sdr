@@ -48,16 +48,16 @@
       "needs": "the lab's self-hosted runner and place lablp"
     },
     "libdatax/hw-test.yml": {
-      "repository": "tfcollins/libdatax",
+      "repository": "tfcollinsinc/libdatax",
       "per_platform": {
-        "adrv9009-zu11eg": "gh workflow run hw-test.yml -R tfcollins/libdatax -f place=tron",
-        "adrv9009-zc706": "gh workflow run hw-test.yml -R tfcollins/libdatax -f place=zc706",
-        "adrv9361-z7035": "gh workflow run hw-test.yml -R tfcollins/libdatax -f place=lablp"
+        "adrv9009-zu11eg": "gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=tron",
+        "adrv9009-zc706": "gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=zc706",
+        "adrv9361-z7035": "gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=lablp"
       },
       "needs": "an owner dispatch on main: the public repository's lab runner refuses anything else"
     },
     "libdatax/ci.yml": {
-      "repository": "tfcollins/libdatax",
+      "repository": "tfcollinsinc/libdatax",
       "command": "cmake -S . -B build -DDATAX_LIBIIO_SOURCE=../libiio -DDATAX_LIBIIO_BUILD=../libiio/build-emu && cmake --build build -j && ctest --test-dir build --output-on-failure",
       "needs": "runs locally; the libiio fork built with -DWITH_EMU_BACKEND=ON -DWITH_IIOD_EMU=ON in ../libiio/build-emu"
     },

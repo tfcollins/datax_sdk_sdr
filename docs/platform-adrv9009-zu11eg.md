@@ -34,7 +34,7 @@ path, and the hopcap application.
   with I and Q exchanged and unit gain; an RF loopback would confirm the
   TX I/Q orientation independently (REQ-TEST-030 RF part). RX streams at
   about 53 MB/s for one channel (recorded). Evidence:
-  [libdatax docs/evidence/p2](https://github.com/tfcollins/libdatax/tree/main/docs/evidence/p2).
+  [libdatax docs/evidence/p2](https://github.com/tfcollinsinc/libdatax/tree/main/docs/evidence/p2).
 - **P3a timed control proven on hardware 2026-11-06** (matrix *validated* by
   libdatax `hw-test.yml` on the nemo lab runner, 2026-11-11, hopcap-sfp image) on `tron`, on hopcap's SFP image with
   the Tick PPS selector. Through `libdatax`: a GPIO staircase on exact ticks,
@@ -45,7 +45,7 @@ path, and the hopcap application.
   verification. The first timed tune must be at least now + 20 ms ahead on
   this board. On this image TX DMA feeds vrt49's deframer, so the P2 TX tests
   skip and P2 RX runs as the regression. Evidence:
-  [libdatax docs/evidence/p3a](https://github.com/tfcollins/libdatax/tree/main/docs/evidence/p3a).
+  [libdatax docs/evidence/p3a](https://github.com/tfcollinsinc/libdatax/tree/main/docs/evidence/p3a).
 - **Tick, validated on `tron`** (`hdl_2026_r1`, Vivado 2025.1):
   scheduler at PS-physical `0x8600_0000`, measured 99.9989 MHz tick
   rate, JTAG production boot with the Tick PL in place before Linux
@@ -81,8 +81,8 @@ path, and the hopcap application.
   early (`tx_gate_edge_offset_frames` in `images.json`). The loopback offset moved by one JESD multiframe
   between two boots (#41). This image is dispatch-only (`image=timed-dma`),
   and the matrix rows flip at P3b phase exit (#37, #38). Source:
-  libdatax PRs [#25](https://github.com/tfcollins/libdatax/pull/25) and
-  [#26](https://github.com/tfcollins/libdatax/pull/26).
+  libdatax PRs [#25](https://github.com/tfcollinsinc/libdatax/pull/25) and
+  [#26](https://github.com/tfcollinsinc/libdatax/pull/26).
 - Related, in progress elsewhere: mainlining-quality `mqnic` driver work
   (netdev/NAPI/devlink/PTP) in the corundum-zcu102-fmcomms2 effort. The
   SDK plans against that driver for the NIC-as-control-plane use; the
@@ -92,7 +92,7 @@ path, and the hopcap application.
 
 The step-by-step version, with the exact commands and the known-good versions
 table, is in libdatax
-[docs/hardware.md](https://github.com/tfcollins/libdatax/blob/main/docs/hardware.md)
+[docs/hardware.md](https://github.com/tfcollinsinc/libdatax/blob/main/docs/hardware.md)
 ("ADRV9009-ZU11EG").
 
 1. **Images.** This board does not run a stock Kuiper image for SDK work. It
@@ -119,7 +119,7 @@ table, is in libdatax
    On `hopcap-sfp`, timed control and RX pass, and TX skips, because TX DMA
    feeds vrt49's deframer on that image. `timed-dma` runs the P2, P3a and P3b
    suites with nothing skipped; dispatch it with
-   `gh workflow run hw-test.yml -R tfcollins/libdatax -f place=tron -f image=timed-dma`
+   `gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=tron -f image=timed-dma`
    (the default `image=both` boots only `stock` and `hopcap-sfp`).
 6. **Never reprogram the PL at runtime.** It kills the JESD links; reboot with
    the other image instead.
