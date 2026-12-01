@@ -44,7 +44,7 @@ the projects that produce them.
 
 | Project | Owns |
 |---|---|
-| [libdatax](https://github.com/tfcollins/libdatax) | SDK implementation: C library and Python bindings. |
+| [libdatax](https://github.com/tfcollinsinc/libdatax) | SDK implementation: C library and Python bindings. |
 | [Tick](https://tfcollins.github.io/tick/) | FPGA timed-command scheduler and its software interfaces. |
 | [vrt49](https://github.com/tfcollins/vrt49) (private) | VITA 49.2 streaming stack, including host software and FPGA data-path components. |
 | [libiio DAQIRI fork](https://github.com/tfcollins/libiio/tree/feature/daqiri-udp) | DAQIRI UDP transport integration. |
@@ -59,7 +59,7 @@ support manifest. [`sources.json`](sources.json) pins the inputs to that
 render; those revisions are **not** a tested whole-SDK build or release lock.
 
 For example, the
-[November 11 libdatax hardware run](https://github.com/tfcollins/libdatax/blob/main/docs/evidence/ci/2026-11-11-tron/README.md)
+[November 11 libdatax hardware run](https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-11-tron/README.md)
 records ZU11EG streaming on the stock image and timed control on a separate
 hopcap SFP image. Those results do not establish one all-features image or RF
 phase coherence. Z7035 parity is tracked row by row on

@@ -35,12 +35,12 @@
       "why": "main after #19 (ADRV9361-Z7035 VRT timestamps validated on lablp)"
     },
     "libdatax": {
-      "repository": "tfcollins/libdatax",
+      "repository": "tfcollinsinc/libdatax",
       "branch": "main",
-      "revision": "70affce803f1955710a8859f36f9703c66d5b646",
+      "revision": "090deb2f97998ff9a33580aa9c04b42d29dfcdd4",
       "path": "support.json",
       "private": false,
-      "why": "main after the hw-test.yml kuiper leg: ADRV9009/ZC706 and ADRV9361-Z7035 streaming rows validated (runs 45097585277, 45099566322)"
+      "why": "main after #27: repository moved to tfcollinsinc/libdatax, evidence links updated; rows unchanged since 70affce (kuiper leg, runs 45097585277, 45099566322)"
     }
   }
 }

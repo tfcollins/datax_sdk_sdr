@@ -35,8 +35,8 @@ that costs.
   core's status register) are recorded, not asserted: about 34 MB/s with
   overflows in that run, 41–47 MB/s in the controller-run P2 sessions of
   2026-11-05. Evidence:
-  [libdatax docs/evidence/ci/2026-11-23-lablp](https://github.com/tfcollins/libdatax/blob/main/docs/evidence/ci/2026-11-23-lablp/README.md)
-  and [docs/evidence/p2](https://github.com/tfcollins/libdatax/tree/main/docs/evidence/p2).
+  [libdatax docs/evidence/ci/2026-11-23-lablp](https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-11-23-lablp/README.md)
+  and [docs/evidence/p2](https://github.com/tfcollinsinc/libdatax/tree/main/docs/evidence/p2).
 - **Tick in the vrt49 1G SFP design** (`adrv9361z7035_vrt49_sfp`): the
   vendored `axi_timed_command_scheduler`, and `vrt49_ad9361_hop_ctrl`
   at `0x44AB0000` driving the AD9361 `fastlock_select` pins from
@@ -87,7 +87,7 @@ that costs.
 
 This section covers SDK streaming on the stock image. The step-by-step version,
 with the exact commands and the known-good versions table, is in libdatax
-[docs/hardware.md](https://github.com/tfcollins/libdatax/blob/main/docs/hardware.md)
+[docs/hardware.md](https://github.com/tfcollinsinc/libdatax/blob/main/docs/hardware.md)
 ("ADRV9361-Z7035 on ADRV1CRR-FMC"). The vrt49 SFP image is covered by
 vrt49's [Tick hop tutorial](https://github.com/tfcollins/vrt49/blob/main/doc/source/tutorials/adrv9361-tick-examples.md)
 (private repository).
@@ -164,7 +164,7 @@ The commands are also on {doc}`platform-parity`.
 ```sh
 gh workflow run hw-test-adrv9361.yml -R tfcollins/hopcap           # inputs: boots (default 3), plan
 gh workflow run lablp-repeat-hil.yml -R tfcollins/tick             # collaborators only
-gh workflow run hw-test.yml -R tfcollins/libdatax -f place=lablp   # owner dispatch on main
+gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=lablp   # owner dispatch on main
 ```
 
 `hw-test-adrv9361.yml` builds the bitstream and ARMv7 modules on the runner
