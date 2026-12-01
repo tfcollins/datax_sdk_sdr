@@ -301,8 +301,8 @@ struct datax_block_info {
   see "After an overflow" under `timestamp_ticks`. Over GigE this is the normal case at
   native rates. Where the core's status cannot be read, `discontinuous` is
   always false and `datax doctor` says detection is unavailable.
-- **`timestamp_ticks`** (planned P3b; until then it is 0 and `start_at()`
-  returns `-ENOTSUP`):
+- **`timestamp_ticks`** (P3b, implemented in libdatax; on an image whose Tick
+  has no `stream_gate_map` it stays 0 and `start_at()` returns `-ENOTSUP`):
   - **Block 0 of each release is hardware-stamped.** The release is the
     opening of a `start_at`. libdatax checks the tag's magic and flags,
     strips the 32-byte header as whole frames (`ceil(32 / frame_bytes)`:
@@ -337,10 +337,11 @@ struct datax_block_info {
   - `DATAX_CAP_TIMESTAMPS` means exactly "block 0 of each release is
     hardware-stamped".
 
-### Timed start and stream gating (planned P3b)
+### Timed start and stream gating (P3b)
 
-*Planned P3b behaviour; the symbols exist and return `-ENOTSUP` until the
-platform's timed-stream hardware does.* The mechanism is per board
+*Implemented in libdatax (P3b S3, S4). The symbols return `-ENOTSUP` on an
+image whose Tick has no `stream_gate_map`; the `timed-dma` ZU11EG image has
+one. Its capability rows flip at P3b phase exit ({doc}`roadmap`).* The mechanism is per board
 ({doc}`streaming-model`): on the ZU11EG a Tick `STREAM_GATE` level drives
 a fabric gate beside the DMA; on the AD9081 a `data_offload` is armed and
 released. The contract below is the same for both.
@@ -488,9 +489,9 @@ struct datax_completion {
 - **Reserved lines.** On platforms where a scheduler GPIO line triggers
   hops, `queue_gpio` refuses a mask that touches that line (`-EINVAL`);
   only `queue_tune` drives it.
-- `queue_stream_gate` and `stream_start_at` return `-ENOTSUP` until a
-  platform's timed-stream hardware exists (ZU11EG: P3b); see "Timed
-  start and stream gating" above.
+- `queue_stream_gate` and `stream_start_at` return `-ENOTSUP` on a
+  platform or image without timed-stream hardware (ZU11EG: only the
+  `timed-dma` image has it); see "Timed start and stream gating" above.
 
 ### Abstracting the Tick submission bottleneck
 

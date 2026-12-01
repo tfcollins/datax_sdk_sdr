@@ -4,7 +4,8 @@
 the Xilinx ZC706 (Zynq-7045). The stock ADI reference design is enough for SDK
 streaming. libdatax drives it with the same `adrv9009` device family as the
 ZU11EG, so it is the cheaper of the two ADRV9009 boards for streaming work.
-Timed control is not available on it yet. Labgrid place: `nemo`.
+libdatax's timed control is not available on it yet; Tick's scheduler is
+validated on it separately. Labgrid place: `nemo`.
 
 ## Board summary
 
@@ -21,7 +22,8 @@ Timed control is not available on it yet. Labgrid place: `nemo`.
 - **Immediate RX/TX streaming through libdatax, validated 2026-11-23.** The
   `kuiper` leg of libdatax `hw-test.yml` asks labgrid for part `adrv9009` on
   carrier `zc706`. labgrid boots the stock Kuiper 2023_R2_P1 image, and the
-  hardware suite passes 10 tests and skips 15 (the timed-control tests). That
+  hardware suite passes 10 tests and skips 15 (the timed-control tests; current
+  main skips 21, because the 6 P3b tests skip too). That
   covers RX on both channels, receive-timeout recovery, one-shot and cyclic
   TX, start/stop cycles, and digital loopback bit-exact on ch0 and ch1. The
   loopback has I and Q exchanged and unit gain, the same framer loopback as
@@ -61,7 +63,7 @@ table, is in libdatax
    the suite against it.
 4. **Run by hand.** Boot the board, set `DATAX_HW_URI=ip:<board>` and
    `DATAX_HW_IMAGE=stock`, then run `python -m pytest tests/hardware`.
-5. **Expected result.** 10 passed and 15 skipped. RX throughput over `ip:`
+5. **Expected result.** 10 passed and 21 skipped (the 15 P3a and 6 P3b tests). RX throughput over `ip:`
    (about 32 MB/s on 2026-11-23) and the RX overflow count are recorded, not
    asserted. Overflows during the 10 s pull are expected, because iiod's TCP
    path is far slower than the converter.
@@ -69,13 +71,25 @@ table, is in libdatax
    `junit-zc706.xml`, redacted on the runner, and uploads them as the run's
    artifact.
 
+## Reproduce Tick's timed GPIO
+
+```sh
+gh workflow run zc706-repeat-hil.yml -R tfcollins/tick   # collaborators only
+```
+
+The workflow takes no inputs. It builds `projects/adrv9009/zc706` with Tick on the
+lab's Vivado runner, boots the stock Kuiper card on `nemo`, loads the bitstream
+through the FPGA manager and runs the finite-repeat test. The same command is on
+{doc}`platform-parity`.
+
 ## Capability profile
 
 The canonical matrix is in {doc}`api-object-model`. On this board, with the
 stock image:
 
 - **validated**: streaming (immediate RX and TX), digital loopback.
-- **integration artifacts**: `TIMED_COMMANDS` infrastructure (Tick, by hand).
+- **infrastructure validated**: `TIMED_COMMANDS` (Tick `zc706-repeat-hil.yml`,
+  scheduler only; libdatax's timed suite has not run here).
 - **planned**: `FHM_HOP` (needs Tick in the PL and the FHM trigger).
 - **n/a**: `MCS` and `PHASE_COHERENT` (single chip), `FASTLOCK_HOP` (no
   AD936x), `NET_OFFLOAD_*` (no network sample path).

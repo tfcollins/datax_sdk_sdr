@@ -57,7 +57,8 @@ roadmap exists.
 The `axi_dmac` has **no trigger input**, so a timed start is always some
 fabric element in front of (RX) or behind (TX) the DMA that is closed
 while the DMA is armed and opened exactly at tick T. The element differs
-per board. *This section describes planned P3b behaviour; until it ships,
+per board. *This section describes P3b behaviour, implemented in libdatax and run on
+the ZU11EG `timed-dma` image; on an image without a Tick `stream_gate_map`,
 `datax_stream_start_at()` returns `-ENOTSUP`.*
 
 | Board | RX mechanism | TX mechanism |

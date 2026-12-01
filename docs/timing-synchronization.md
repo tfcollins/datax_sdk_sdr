@@ -9,14 +9,17 @@ multi-chip synchronization on the ADRV9009-ZU11EG.
 
 Each platform carries one **64-bit device-time counter** in FPGA fabric,
 owned by the Tick scheduler. The counter increments at a synthesis-time
-tick rate (100 MHz on every current Tick target — 10 ns resolution). The
-driver reports the rate, and the API never assumes it:
+tick rate that differs per image: 100 MHz on the ZU11EG's `hopcap-sfp` image
+(10 ns), 50 MHz on the ADRV9361-Z7035 and ADRV9009/ZC706 Tick builds (20 ns;
+100 MHz did not close timing on those 7-series parts), and 122.88 MHz on the
+ZU11EG `timed-dma` image (Tick on `core_clk_a`, so one tick is two RX samples
+at 245.76 MSPS). The driver reports the rate, and the API never assumes it:
 
 - `datax_device_get_time()` returns `{ticks, tick_hz}`;
 - helpers convert seconds ↔ ticks using the *reported* rate;
 - `DATAX_TIME_NOW` is the sentinel for immediate execution.
 
-The scheduling horizon is bounded by 2⁶⁴ ticks (millennia at 100 MHz) but
+The scheduling horizon is bounded by 2⁶⁴ ticks (millennia at any of these rates) but
 practically by the command FIFO depth and the late-command rules
 ({doc}`api-c-core`).
 
@@ -57,7 +60,7 @@ The three classes on one time axis:
 ```{mermaid}
 graph LR
     subgraph HT ["hard-timed"]
-        H1[queued descriptor] --> H2[fires on exact tick T<br/>fabric edge, 10 ns step]
+        H1[queued descriptor] --> H2[fires on exact tick T<br/>fabric edge, one tick step]
     end
     subgraph PS ["pre-staged"]
         P1[converter state staged<br/>at T − margin, untimed] --> P2[hard-timed GPIO edge<br/>applies it exactly at T]
