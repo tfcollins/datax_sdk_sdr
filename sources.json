@@ -37,10 +37,10 @@
     "libdatax": {
       "repository": "tfcollinsinc/libdatax",
       "branch": "main",
-      "revision": "090deb2f97998ff9a33580aa9c04b42d29dfcdd4",
+      "revision": "9378a4ac4804d62abf47af860f7bf250e7a32282",
       "path": "support.json",
       "private": false,
-      "why": "main after #27: repository moved to tfcollinsinc/libdatax, evidence links updated; rows unchanged since 70affce (kuiper leg, runs 45097585277, 45099566322)"
+      "why": "main after #29 (P3b phase exit: ZU11EG timed-capture, stream-gate and timestamps validated by hw-test.yml on the timed-dma image)"
     }
   }
 }

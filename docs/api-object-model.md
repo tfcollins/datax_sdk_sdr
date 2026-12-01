@@ -154,11 +154,11 @@ Capabilities by platform *and phase* — the phase gates are defined in the
 |---|---|---|---|
 | Streaming (immediate) | P2 — done (validated 2026-11-23) | P2 — done (validated 2026-11-11) | P2 — done (validated 2026-11-23) |
 | `TIMED_COMMANDS` | P4 — Tick timed GPIO validated on `lablp`; libdatax timed control not run, RF settle open | P3a — done 2026-11-06 (libdatax on Tick) | no libdatax phase (Tick's timed GPIO is validated on it, but the stock SDK image has no Tick) |
-| `RX_ARM` / `TX_ARM` | P4 | P3b — DMA gate (Tick `STREAM_GATE` level), not `data_offload`; built, `tron` suite 33/33, flips at S5 | no phase |
-| `STREAM_GATE` | P4 — hop-gated capture validated on the VRT path (hopcap) | P3b (DMA gate; TX gating, RX start-only); built, flips at S5 | no phase |
-| `TIMESTAMPS` | P4 — VRT timestamps validated (hopcap); DMA path open | P3b (oneshot tagger on RX block 0 of each release); built, flips at S5 | no phase |
+| `RX_ARM` / `TX_ARM` | P4 | P3b — DMA gate (Tick `STREAM_GATE` level), not `data_offload`; validated by libdatax `hw-test.yml` on `tron` (2026-12-01) | no phase |
+| `STREAM_GATE` | P4 — hop-gated capture validated on the VRT path (hopcap) | P3b (DMA gate; TX gating, RX start-only); validated (2026-12-01) | no phase |
+| `TIMESTAMPS` | P4 — VRT timestamps validated (hopcap); DMA path open | P3b (oneshot tagger on RX block 0 of each release); validated (2026-12-01) | no phase |
 | `FASTLOCK_HOP` | P4 — Tick-timed hop validated in hopcap's adrv9361 image | — (n/a) | — (n/a) |
-| `FHM_HOP` | — (n/a) | P3a — done, chip A (chip B in P3b, once the map names it) | no phase (needs Tick and the FHM trigger) |
+| `FHM_HOP` | — (n/a) | P3a — done, chip A; chip B on the `timed-dma` image (P3b) | no phase (needs Tick and the FHM trigger) |
 | `MCS` | — (single chip) | P3a — done, verification of the boot-time sequence | — (single chip) |
 | `PHASE_COHERENT` | — | false until the device tree enables RF PLL phase sync | — (single chip) |
 | `NET_OFFLOAD_NIC` | P5 — 1G SFP shipped; 10G GTX wrapper (highest-risk) | P5 — vrt49 Corundum design validated | no phase |
