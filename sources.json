@@ -37,10 +37,10 @@
     "libdatax": {
       "repository": "tfcollinsinc/libdatax",
       "branch": "main",
-      "revision": "9378a4ac4804d62abf47af860f7bf250e7a32282",
+      "revision": "6f7ff63e38e9bd1fe1281c1c52986b50c085f17e",
       "path": "support.json",
       "private": false,
-      "why": "main after #29 (P3b phase exit: ZU11EG timed-capture, stream-gate and timestamps validated by hw-test.yml on the timed-dma image)"
+      "why": "main after #30 (ZU11EG timed-tx claims TX_ARM) on top of #29 (P3b phase exit: timed-capture, stream-gate and timestamps validated by hw-test.yml on the timed-dma image)"
     }
   }
 }
