@@ -3,7 +3,7 @@
 | `Streaming (immediate)` | validated | validated | validated |
 | `TIMED_COMMANDS` | validated | validated | validated |
 | `RX_ARM` | — | validated | — |
-| `TX_ARM` | — | — | — |
+| `TX_ARM` | — | validated | — |
 | `STREAM_GATE` | validated | validated | — |
 | `TIMESTAMPS` | validated | validated | — |
 | `FASTLOCK_HOP` | validated | — | — |
