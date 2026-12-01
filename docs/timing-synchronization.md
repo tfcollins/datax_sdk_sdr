@@ -19,7 +19,7 @@ at 245.76 MSPS). The driver reports the rate, and the API never assumes it:
 - helpers convert seconds ↔ ticks using the *reported* rate;
 - `DATAX_TIME_NOW` is the sentinel for immediate execution.
 
-The scheduling horizon is bounded by 2⁶⁴ ticks (millennia at 100 MHz or below) but
+The scheduling horizon is bounded by 2⁶⁴ ticks (millennia at any of these rates) but
 practically by the command FIFO depth and the late-command rules
 ({doc}`api-c-core`).
 

@@ -75,7 +75,7 @@ P3b state on 2026-11-30 (stages are issues under #28):
 - **S4, hardware suite on `tron`: merged** (libdatax #25 and #26,
   2026-11-24). The `timed-dma` boot set is hopcap's `p3b-timed-dma` profile.
   The first image clocked Tick from the PS clock, and the converter clock
-  drifted against it by about 9-11 ppm (#40). The owner took option 1: #26
+  drifted against it by about 7–11 ppm (#40). The owner took option 1: #26
   rebuilt the image with Tick on `core_clk_a` (HMC7044 channel 6, 122.88 MHz).
   The drift is gone, and gated-burst edges land a constant 7 frames early,
   which the suite pins as `tx_gate_edge_offset_frames`. On `tron` the suite
