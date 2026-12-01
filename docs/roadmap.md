@@ -104,7 +104,8 @@ hop-gated VRT capture and (2026-11-30) sample-exact VRT timestamps are
 *validated* on `lablp` by hopcap's `hw-test-adrv9361.yml`, and Tick's own
 timed GPIO by `lablp-repeat-hil.yml`. What remains is listed on
 {doc}`platform-adrv9361-z7035`: libdatax timed control on this board,
-RF-measured settle, DMA-path gates and timestamps, PPS route, runbook.
+RF-measured settle, a libdatax leg on the VRT path (the board's timed-streaming
+path, #13), PPS route, runbook.
 **Exit**: REQ-TEST-022 + REQ-TEST-031
 on the Z7035 — at which point **both boards expose the same timed
 API**, differing only in hop mechanism and coherence capabilities.
