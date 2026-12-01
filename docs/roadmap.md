@@ -51,7 +51,7 @@ loopback part on both.
 
 ## P3 — Timed control, ADRV9009-ZU11EG
 
-**Status: P3a done (2026-11-06); P3b built and green on `tron`, phase exit (S5) pending.** P3 is split in two (design:
+**Status: P3a done (2026-11-06); P3b done (phase exit 2026-12-01).** P3 is split in two (design:
 libdatax `docs/superpowers/specs/2026-11-05-libdatax-p3a-timed-control-design.md`).
 **P3a** exposes what tron's existing fabric already does: the scheduler (timed
 GPIO, completions, events), FHM timed tunes on chip A, device time with a PPS
@@ -67,7 +67,7 @@ chip-B FHM trigger) and then
 and gated-burst items move there. Open for either half: REQ-TEST-031 settle and
 REQ-TEST-032 phase-coherence measurements need RF cabling on `tron`.
 
-P3b state on 2026-11-30 (stages are issues under #28):
+P3b state on 2026-12-01 (stages are issues under #28):
 
 - **S3, libdatax on a fake Tick: merged** (libdatax #24, 2026-11-24).
   `start_at` for RX and TX, block-0 hardware timestamps with derived later
@@ -81,11 +81,15 @@ P3b state on 2026-11-30 (stages are issues under #28):
   which the suite pins as `tx_gate_edge_offset_frames`. On `tron` the suite
   passed 33 of 33 on the second boot of that image (libdatax #26, comment of
   2026-11-24).
-- **Not done yet:** `timed-dma` is not in the scheduled `hw-test.yml` set and
-  libdatax's `docs/hardware.md` still marks the image not yet validated. The
-  matrix flip, the ZU11EG runbook and the platform-page update are S5 (#37,
-  #38). Open follow-ups: RX mid-stream gating (#39), and the loopback offset
-  moving by one JESD multiframe (32 frames) between boots (#41).
+- **S5, phase exit: done** (libdatax #28 and #29, 2026-12-01).
+  - The loopback offset moving by one JESD multiframe between boots (#41)
+    was ruled fixed per boot, quantized to 32 frames, and the suite asserts
+    that.
+  - Three consecutive `hw-test.yml` runs on main, each a fresh boot of
+    `tron`, passed 33 of 33.
+  - `timed-dma` is in the scheduled set, and the ZU11EG `RX_ARM`,
+    `STREAM_GATE` and `TIMESTAMPS` rows are validated by libdatax.
+  - Open follow-up: RX mid-stream gating (#39).
 
 The timed API surface (`start_at`, scheduler, FHM hops, MCS) on `tron`.
 Both gates this phase once carried are satisfied: Tick is validated on

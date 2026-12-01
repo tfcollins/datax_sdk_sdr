@@ -4,6 +4,16 @@
   "note": "Feature parity against the reference board (roadmap P4: same timed API, differing only in hop mechanism and coherence). Every capability validated on the reference must be validated on each other platform or carry an exception here: kind not-applicable (the board cannot have it), equivalent (validated through another capability, named in 'by'), deferred (scheduled work, with a pointer), in-progress (open work that will claim it), or not-a-parity-target ('*': a development target for one stack). An exception a validated claim has overtaken renders STALE-EXCEPTION; a gap with no exception renders UNEXPLAINED. Both fail tools/tests/test_parity.py.",
   "platforms": {
     "adrv9361-z7035": {
+      "RX_ARM": {
+        "kind": "in-progress",
+        "reason": "timed capture on this board is the VRT framer path (#13): Tick-gated, sample-exact VRT captures are validated by hopcap, and the libdatax leg on a Tick+VRT image that claims RX_ARM is open",
+        "tracking": "https://github.com/tfcollins/datax_sdk_sdr/issues/13"
+      },
+      "TX_ARM": {
+        "kind": "in-progress",
+        "reason": "timed streaming on this board is the VRT framer path (#13); the libdatax leg on a Tick+VRT image that claims TX_ARM is open",
+        "tracking": "https://github.com/tfcollins/datax_sdk_sdr/issues/13"
+      },
       "FHM_HOP": {
         "kind": "equivalent",
         "by": "FASTLOCK_HOP",
@@ -20,6 +30,16 @@
       }
     },
     "adrv9009-zc706": {
+      "RX_ARM": {
+        "kind": "deferred",
+        "reason": "no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page)",
+        "tracking": "https://tfcollins.github.io/datax_sdk_sdr/platform-adrv9009-zc706.html"
+      },
+      "TX_ARM": {
+        "kind": "deferred",
+        "reason": "no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page)",
+        "tracking": "https://tfcollins.github.io/datax_sdk_sdr/platform-adrv9009-zc706.html"
+      },
       "STREAM_GATE": {
         "kind": "deferred",
         "reason": "no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page)",

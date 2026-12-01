@@ -2,7 +2,7 @@
 |---|---|---|---|
 | `Streaming (immediate)` | validated | validated | validated |
 | `TIMED_COMMANDS` | validated | validated | validated |
-| `RX_ARM` | — | planned | — |
+| `RX_ARM` | — | validated | — |
 | `TX_ARM` | — | — | — |
 | `STREAM_GATE` | validated | validated | — |
 | `TIMESTAMPS` | validated | validated | — |

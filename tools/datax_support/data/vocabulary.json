@@ -55,6 +55,9 @@
     "timed-capture": {
       "name": "timed capture"
     },
+    "timed-tx": {
+      "name": "timed TX start"
+    },
     "stream-gate": {
       "name": "stream gate"
     },
@@ -134,7 +137,9 @@
       ]
     },
     "TX_ARM": {
-      "features": []
+      "features": [
+        "timed-tx"
+      ]
     },
     "STREAM_GATE": {
       "features": [
