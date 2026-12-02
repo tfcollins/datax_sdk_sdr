@@ -135,6 +135,52 @@ table, is in libdatax
 6. **Never reprogram the PL at runtime.** It kills the JESD links; reboot with
    the other image instead.
 
+## RX mid-stream gating (#39)
+
+**Not supported yet.** On this board `datax_sched_queue_stream_gate()` on an RX
+stream returns `-ENOTSUP` ("RX gating needs a DMA with end-of-burst (tlast) on
+this image"). RX `start_at` and TX gating are validated (above). The design
+record is libdatax `docs/superpowers/specs/2026-11-23-libdatax-p3b-timed-streams-design.md`,
+decision 5 and spike G6.
+
+**Reproduce today's behaviour (no board).** In a libdatax checkout built as its
+README describes, against the pinned libiio fork built with
+`-DWITH_EMU_BACKEND=ON -DWITH_IIOD_EMU=ON`:
+
+```sh
+ctest --test-dir build -R '^stream_timed_test_gate_rx_enotsup$' --output-on-failure
+```
+
+The test passes while RX gating is unsupported. When support lands, this is the
+test whose expectation changes.
+
+**Where a short RX block is lost.** These are the G6 findings, with code
+locations at the libiio fork revision libdatax pins (`pins.json`, `6534f14`):
+
+| Layer | Status | Location |
+|---|---|---|
+| HDL, AXIS-source `axi_dmac` | Reports an early-`tlast` length (`PARTIAL_XFER_LEN`). This board's RX DMA has a FIFO source (`DMA_TYPE_SRC 2`), so its block design must change. | hopcap `timed-dma` profile |
+| ADI Linux 6.1 IIO dmaengine buffer | Passes: `bytes_used -= residue` on the dequeued block. | — |
+| libiio v1 local backend | Fails: refuses a short RX enqueue (`-EINVAL`, "MMAP interface only supports bytes_used on TX"), and the mmap dequeue does not keep `bytes_used`. | `local-mmap.c:185-189`, `local_dequeue_mmap_block()` (`:220`) |
+| iiod block protocol | Fails: the dequeue response always carries the whole block, with no length field. | `iiod/responder.c:442-443` |
+| libiio v1 API | Fails: `iio_block` has no `bytes_used` getter. | `include/iio/iio.h` |
+
+**Prerequisites.** None of these is scheduled.
+- A hopcap `timed-dma` rebuild with an AXIS-source RX DMA that ends a transfer on
+  gate close.
+- libiio fork changes: keep `bytes_used` on dequeue and accept short RX enqueues
+  in the local backend, a dequeue-response length field in iiod (a protocol
+  version bump), and an `iio_block` `bytes_used` getter.
+- Short-block handling in libdatax's RX path.
+
+**Acceptance.**
+1. An `iiod-emu` test of a short RX block round trip. No such test exists at
+   `6534f14`; it comes with the libiio change.
+2. A run on `tron` with the rebuilt image.
+
+**Pass:** `queue_stream_gate` on RX closes the stream mid-stream, and the block
+arrives with its true `bytes_used`.
+
 ## The release fork (resolved)
 
 Tick's validated base on this board is `hdl_2026_r1` / Vivado 2025.1,
@@ -193,9 +239,10 @@ variant + coexistence); `NET_OFFLOAD_SAMPLES` at P6. `FASTLOCK_HOP` is
 n/a (no AD936x). Infrastructure status per row is in
 {doc}`support-matrix`: `TIMED_COMMANDS` and `FHM_HOP` are validated;
 `STREAM_GATE` and `TIMESTAMPS` are validated on the VRT path through
-hopcap; `RX_ARM`/`TX_ARM` on the DMA path are P3b (the DMA gate; no `data_offload`;
-built, matrix rows not flipped), and `PHASE_COHERENT` has no infrastructure
-row yet. libdatax P3a adds `timed-gpio`,
+hopcap; `RX_ARM`/`TX_ARM` on the DMA path are P3b (the DMA gate; no `data_offload`),
+validated by libdatax `hw-test.yml` on `tron` at the P3b exit (2026-12-01), with
+RX mid-stream gating still unsupported (see "RX mid-stream gating" above);
+`PHASE_COHERENT` has no infrastructure row yet. libdatax P3a adds `timed-gpio`,
 `fhm-hop`, `sdk-timed` and `mcs` rows for this board (validated by
 `hw-test.yml`); `MCS` is verification only and `PHASE_COHERENT` is
 unreachable on the current device tree.
