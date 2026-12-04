@@ -106,6 +106,9 @@
     "iiod-udp-stream": {
       "name": "iiod UDP stream setup"
     },
+    "daqiri-udp-pl": {
+      "name": "libiio UDP sample mode sent from PL Ethernet (daqiri receive)"
+    },
     "sdk-context": {
       "name": "SDK context and device objects"
     },
