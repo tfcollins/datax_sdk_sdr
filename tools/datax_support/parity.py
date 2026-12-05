@@ -122,12 +122,17 @@ def render_parity(manifests: dict[str, dict], voc: dict, parity: dict) -> str:
     return out
 
 
-def reproduce_command(reproduce: dict, project: str, workflow: str | None, platform: str) -> dict | None:
+def reproduce_command(
+    reproduce: dict, project: str, workflow: str | None, platform: str, feature: str | None = None
+) -> dict | None:
+    """The command that re-runs one validated row: 'per_feature' (a workflow input that selects
+    a build variant) wins over 'per_platform', which wins over 'command'."""
     entry = reproduce["workflows"].get(f"{project}/{workflow}")
     if entry is None:
         return None
-    per = entry.get("per_platform", {})
-    command = per.get(platform, entry.get("command"))
+    command = entry.get("per_feature", {}).get(feature) if feature else None
+    if command is None:
+        command = entry.get("per_platform", {}).get(platform, entry.get("command"))
     if command is None:
         return None
     return {**entry, "command": command}
@@ -147,7 +152,7 @@ def render_reproduce(
                 if row["status"] != "validated":
                     continue
                 wf = row.get("workflow")
-                hit = reproduce_command(reproduce, project, wf, platform)
+                hit = reproduce_command(reproduce, project, wf, platform, feature)
                 if hit is None:
                     how = NO_REPRODUCE
                 else:

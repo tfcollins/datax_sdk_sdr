@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "How to re-run the workflow behind each validated support row. Keys are '<project>/<workflow>' as the manifests name them; 'per_platform' overrides 'command' for one board. 'needs' says what the command needs beyond repository access. Commands only: no hosts, addresses or credentials. A validated row with no entry renders as NO-REPRODUCE and fails tools/tests/test_parity.py.",
+  "note": "How to re-run the workflow behind each validated support row. Keys are '<project>/<workflow>' as the manifests name them; 'per_platform' overrides 'command' for one board; 'per_feature' overrides both for one feature (a workflow input that selects a build variant). 'needs' says what the command needs beyond repository access. Commands only: no hosts, addresses or credentials. A validated row with no entry renders as NO-REPRODUCE and fails tools/tests/test_parity.py.",
   "workflows": {
     "tick/hardware.yml": {
       "repository": "tfcollins/tick",
@@ -25,7 +25,18 @@
     "vrt49/hdl-corundum.yml": {
       "repository": "tfcollins/vrt49",
       "command": "gh workflow run hdl-corundum.yml -R tfcollins/vrt49",
-      "needs": "the lab's Vivado runner and place tron"
+      "needs": "the lab's Vivado runner and place tron",
+      "per_feature": {
+        "daqiri-udp-pl": "gh workflow run hdl-corundum.yml -R tfcollins/vrt49 -f iiod-udp-enable=true"
+      }
+    },
+    "vrt49/hdl-adrv9361-sfp.yml": {
+      "repository": "tfcollins/vrt49",
+      "command": "gh workflow run hdl-adrv9361-sfp.yml -R tfcollins/vrt49",
+      "per_feature": {
+        "daqiri-udp-pl": "gh workflow run hdl-adrv9361-sfp.yml -R tfcollins/vrt49 -f iiod-udp-enable=true"
+      },
+      "needs": "the lab's Vivado runner and place lablp"
     },
     "vrt49/hdl-vivado.yml": {
       "repository": "tfcollins/vrt49",

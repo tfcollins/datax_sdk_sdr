@@ -78,6 +78,7 @@ def test_shipped_reproduce_data_has_a_command_per_entry_and_no_lab_addresses():
         project, _, workflow = key.partition("/")
         assert project and workflow.endswith((".yml", ".yaml")), key
         commands = [entry["command"]] if "command" in entry else list(entry["per_platform"].values())
+        commands += list(entry.get("per_feature", {}).values())
         assert commands and all(c.strip() for c in commands), key
         text = json.dumps(entry)
         for forbidden in ("10.0.", "192.168.", "172.16.", "token", "password"):
@@ -129,6 +130,23 @@ def test_validated_row_without_a_reproduce_entry_is_flagged():
         {"o/a"},
     )
     assert "`gh workflow run nope.yml` (collaborators only)" in hit
+
+
+def test_per_feature_command_overrides_the_workflow_command():
+    m = _merge(
+        _manifest("a", "adrv9009-zu11eg", "vrt-udp-10g", workflow="hw.yml"),
+        _manifest("a", "adrv9009-zu11eg", "daqiri-udp-pl", workflow="hw.yml"),
+    )
+    entry = {
+        "repository": "o/a",
+        "command": "gh workflow run hw.yml",
+        "per_feature": {"daqiri-udp-pl": "gh workflow run hw.yml -f variant=1"},
+    }
+    out = render_reproduce(m, vocab.load(), {"workflows": {"a/hw.yml": entry}})
+    rows = {line.split(" | ")[1]: line for line in out.splitlines()[2:]}
+    assert "`gh workflow run hw.yml -f variant=1`" in rows["libiio UDP sample mode sent from PL Ethernet (daqiri receive)"]
+    assert "`gh workflow run hw.yml`" in rows["VITA 49.2 over UDP, 10G"]
+    assert "variant" not in rows["VITA 49.2 over UDP, 10G"]
 
 
 @pytest.mark.parametrize("name", ["platform-parity.md", "reproduce.md"])
