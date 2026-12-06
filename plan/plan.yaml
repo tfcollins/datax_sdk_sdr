@@ -173,7 +173,7 @@ sprint:
     - id: S7
       milestone: P4
       title: Review the AD936x FastLock timed-tune design, then implement it on the fake Tick
-      issues: ["#61"]
+      issues: ["#61", "tfcollinsinc/libdatax#35"]
       status: doing
     - id: S5
       milestone: OPEN-DEPS
