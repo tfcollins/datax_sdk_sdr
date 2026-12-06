@@ -191,6 +191,23 @@ previous committed tune. Timed tunes are
 supported on the channels whose chip has its hop trigger wired to the
 scheduler; elsewhere they return `-ENOTSUP` naming the chip.
 
+**FastLock hops (AD936x, ADRV9361-Z7035).** On the AD936x `stage_hop_table`
+stores up to 8 frequencies as AD9361 FastLock profiles, profile k = `freqs[k]`,
+in both the RX and the TX synthesizer: **RX and TX hop together**, and a tune
+on any channel moves both LOs. Staging turns the driver's FastLock pin control
+off, stores the profiles, recalls profile 0, parks the scheduler's GPIO lines
+0-2 at code 0 and then sets Profile Pin Select, so those lines (wired to
+CTRL_IN[3:1] on the Z7035 image) select the profile. A tune is one GPIO write
+of the profile's code at `when`; there is no priming edge, so any tune needs
+only the guard margin. Tunes need `DATAX_LIMIT_HOP_STAGE_US` (15 us) between
+them, and a tune is unreported unless `datax_sched_report()` marks it.
+Restaging while tunes are queued returns `-EBUSY`. While a table is staged an
+immediate `set_frequency` returns `-EBUSY`, because an LO write would turn pin
+select off behind the scheduler; restage, or destroy the context, which turns
+pin select off and restores the driver's pin-control settings. On a carrier
+whose image does not route the GPIO lines to CTRL_IN, `DATAX_CAP_FASTLOCK_HOP`
+is false and staging returns `-ENOTSUP`.
+
 **MCS.** `run_mcs()` verifies that the JESD204 multi-chip sync sequence
 has completed on every chip. It returns 0 when it has, and `-EIO` naming
 the chip and the FSM state when it has not. It does not resynchronise
@@ -486,9 +503,10 @@ struct datax_completion {
 - **The implicit scheduler lives as long as the context.** After a timed
   device call has created it, `datax_sched_create` on that device returns
   `-EBUSY` until the context is destroyed.
-- **Reserved lines.** On platforms where a scheduler GPIO line triggers
-  hops, `queue_gpio` refuses a mask that touches that line (`-EINVAL`);
-  only `queue_tune` drives it.
+- **Reserved lines.** On platforms where scheduler GPIO lines trigger or
+  select hops (ZU11EG: the FHM trigger; AD936x with FastLock: lines 0-2),
+  `queue_gpio` refuses a mask that touches them (`-EINVAL`); only
+  `queue_tune` drives them.
 - `queue_stream_gate` and `stream_start_at` return `-ENOTSUP` on a
   platform or image without timed-stream hardware (ZU11EG: only the
   `timed-dma` image has it); see "Timed start and stream gating" above.
