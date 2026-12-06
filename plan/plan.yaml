@@ -174,7 +174,7 @@ sprint:
       milestone: P4
       title: Review the AD936x FastLock timed-tune design, then implement it on the fake Tick
       issues: ["#61"]
-      status: todo
+      status: doing
     - id: S5
       milestone: OPEN-DEPS
       title: Triage the ADRV9002/ZCU102 HIL failure or downgrade its row
@@ -261,3 +261,7 @@ decisions:
     date: 2026-12-06
     title: Finish P4 and ship v0.1 on three boards before the network API
     why: Recommendation from the SDK analysis; proposed in this plan, confirm in review.
+  - id: D4
+    date: 2026-12-06
+    title: Z7035 FastLock timed tunes move RX and TX together, refuse immediate LO writes while staged, and run on hopcap's adrv9361 image
+    why: Owner's answers to the FastLock design questions (specs/2026-12-06-libdatax-p4-ad936x-fastlock-design.md, #61).

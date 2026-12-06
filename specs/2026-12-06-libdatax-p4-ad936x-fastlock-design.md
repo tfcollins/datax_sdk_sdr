@@ -1,7 +1,8 @@
 # Design: libdatax P4 — AD936x FastLock timed tunes on the ADRV9361-Z7035
 
 Date: 2026-12-06
-Status: draft for the owner's review; no code yet. Tracking: #61 (P4 item 4).
+Status: decisions confirmed by the owner 2026-12-06 (questions 1-3 below: yes, yes, hopcap's
+`adrv9361` image); implementation next. Tracking: #61 (P4 item 4).
 Sprint: S-2026-12-08 (S2), milestone P4 in `plan/plan.yaml`.
 
 ## Intent
@@ -94,10 +95,8 @@ needed, unlike hopcap's `PhyRegs`).
 External PPS (#14), RF-measured settle (#12), timed streams on the Z7035 (the VRT path, #13),
 per-slot RX/TX frequency pairs (decision 2).
 
-## Questions for the owner
+## Owner answers (2026-12-06)
 
-1. Decision 2: is "RX and TX hop together" acceptable for v0.1, or does the Z7035 need split
-   tables now?
-2. Decision 6: `-EBUSY` on immediate LO writes while staged, or implicitly unstage?
-3. Image: #61 recommends hopcap's `adrv9361` image (Tick and the VRT framer) for the libdatax
-   leg. Agree, or start with Tick alone?
+1. RX and TX hop together for v0.1 (decision 2 stands).
+2. Immediate LO writes return `-EBUSY` while a table is staged (decision 6 stands).
+3. The libdatax Z7035 leg uses hopcap's `adrv9361` image (Tick and the VRT framer), #61 option B.
