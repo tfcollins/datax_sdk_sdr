@@ -39,8 +39,8 @@ needed, unlike hopcap's `PhyRegs`).
 ## Decisions (implementer's calls, for review)
 
 1. **Same API, no new symbols.** `stage_hop_table(dev, freqs, n)` with `n` ≤ 8
-   (`DATAX_LIMIT_HOP_TABLE_DEPTH` becomes 8 on the AD936x; it is 0 today, and the object
-   model already documents 8 FastLock profiles) stores profile k = `freqs[k]`;
+   (`DATAX_LIMIT_HOP_TABLE_DEPTH` is already 8 on the AD936x, matching the 8 FastLock
+   profiles the object model documents) stores profile k = `freqs[k]`;
    `queue_tune(when, ch, hz)` and a timed `set_frequency` look `hz` up in the table and queue one
    Tick `GPIO_WRITE` (mask 0b111, value k) at `when`. A frequency not in the table is `-EINVAL`
    naming it, as on the ZU11EG.
@@ -53,8 +53,9 @@ needed, unlike hopcap's `PhyRegs`).
    is just the code at its time: the first tune needs only the guard margin, and the "lands one
    behind" `DROPPED` case does not exist. The FHM-specific spacing rules (10 ms trigger pulse,
    20 ms between commits) do not apply; consecutive tunes need `DATAX_LIMIT_HOP_STAGE_US`
-   apart, which `caps` reports from the FastLock settle bound (the AD9361 data sheet figure,
-   until #12 measures it).
+   apart, which `caps` reports after staging as 15 us: the bound of the hop window hopcap
+   measured on lablp (every hop 2.2-13.4 us after its Tick timestamp), until #12 measures the
+   RF settle.
 4. **Reporting is opt-in on this board.** On lablp a reported Tick command waits for software
    to acknowledge the previous completion (tfcollins/tick#38), and over the Z7035's control
    path that held hops back by hundreds of milliseconds (hopcap `descriptors.py`). So
