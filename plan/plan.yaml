@@ -154,7 +154,7 @@ sprint:
     - id: S2
       milestone: P4
       title: Open the issue and image recipe for the libdatax Tick leg on lablp
-      issues: ["#61"]
+      issues: ["#61", "tfcollinsinc/libdatax#36"]
       status: doing
     - id: S3
       milestone: P4
