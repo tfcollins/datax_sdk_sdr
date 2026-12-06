@@ -57,7 +57,7 @@ class FakeGh:
             return json.dumps([{"id": i, "name": f["name"]} for i, f in enumerate(self.fields)])
         self.writes.append(a)
         if a[0] == "api":
-            self.views.append(next(x[5:] for x in a if x.startswith("name=")))
+            self.views.append(json.loads(a[a.index("--json-body") + 1])["name"])
             return "{}"
         opt = dict(zip(a[::1], a[1::1]))
         if a[1] == "field-create":
@@ -161,6 +161,28 @@ def test_foreign_items_and_fields_are_left_alone(plan):
     Sync(run=fake).sync(plan)
     assert other in fake.items and hand in fake.items
     assert all("PVTI_x" not in w and "PVTI_y" not in w for w in fake.writes)
+
+
+def test_status_options_match_loosely_and_converge(plan):
+    fake = FakeGh()
+    fake.fields[0]["options"] = [{"id": "a", "name": "Backlog"}, {"id": "b", "name": "In progress"},
+                                 {"id": "c", "name": "Done"}]
+    Sync(run=fake).sync(plan)
+    p4 = next(i for i in fake.items if i["title"].startswith("[P4]"))
+    assert p4["status"] == "In progress"
+    fake.writes.clear()
+    stats = Sync(run=fake).sync(plan)
+    assert fake.writes == [] and stats["fields_set"] == 0
+
+
+def test_duplicate_drafts_from_concurrent_runs_are_archived(plan):
+    fake = FakeGh()
+    Sync(run=fake).sync(plan)
+    first = [i for i in fake.items if i["title"].startswith("[P4]")]
+    fake.items.append(copy.deepcopy(first[0]) | {"id": "PVTI_dup"})
+    stats = Sync(run=fake).sync(plan)
+    assert stats["archived"] == 1
+    assert [i["id"] for i in fake.items if i["title"].startswith("[P4]")] == [first[0]["id"]]
 
 
 def test_dry_run_writes_nothing(plan):

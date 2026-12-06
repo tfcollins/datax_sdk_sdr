@@ -158,11 +158,30 @@ def _draft_body(pid: str, lines: list[str]) -> str:
 # ---------------------------------------------------------------------------
 # GitHub side
 
+STATUS_ALIASES = {
+    "Todo": ("todo", "to do", "backlog", "not started"),
+    "In Progress": ("in progress", "doing", "in-progress", "active"),
+    "Done": ("done", "complete", "completed", "closed"),
+}
+
+
+def status_option(f: dict, value: str) -> dict | None:
+    """The Status option meaning `value`, matched loosely ("In progress", "Doing", ...)."""
+    names = {_norm(n) for n in (value, *STATUS_ALIASES.get(value, ()))}
+    for o in f.get("options") or []:
+        if _norm(o["name"]) in names:
+            return o
+    return None
+
 Run = Callable[[list[str]], str]
 
 
 def gh_run(args: list[str]) -> str:
-    r = subprocess.run(["gh", *args], capture_output=True, text=True)
+    stdin = None
+    if "--json-body" in args:  # internal: pass a JSON request body on stdin (`--input -`)
+        i = args.index("--json-body")
+        stdin, args = args[i + 1], args[:i] + args[i + 2:]
+    r = subprocess.run(["gh", *args], capture_output=True, text=True, input=stdin)
     if r.returncode != 0:
         raise RuntimeError(f"gh {' '.join(args[:3])} failed: {r.stderr.strip() or r.stdout.strip()}")
     return r.stdout
@@ -246,33 +265,40 @@ class Sync:
     def project_id(self) -> str:
         return self.gh_json("project", "view", str(self.number), "--owner", self.owner)["id"]
 
-    def set_field(self, pid: str, item_id: str, f: dict, value: str | None) -> None:
+    def set_field(self, pid: str, item_id: str, f: dict, value: str | None) -> bool:
         base = ["project", "item-edit", "--project-id", pid, "--id", item_id, "--field-id", f["id"]]
         if value is None:
             self.gh(*base, "--clear")
         elif f["name"] in DATE_FIELDS:
             self.gh(*base, "--date", value)
-        elif f.get("options") is not None and f["name"] == "Status":
-            opts = {o["name"]: o["id"] for o in f["options"]}
-            if value not in opts:
-                self.log.append(f"# warning: Status has no option {value!r}; left as is")
-                return
-            self.gh(*base, "--single-select-option-id", opts[value])
+        elif f["name"] == "Status":
+            option = status_option(f, value)
+            if option is None:
+                self.log.append(f"# warning: Status has no option like {value!r}; left as is")
+                return False
+            self.gh(*base, "--single-select-option-id", option["id"])
         else:
             self.gh(*base, "--text", value)
+        return True
 
     def sync(self, data: dict) -> dict:
         fields = self.ensure_fields()
         pid = self.project_id()
         board = self.items()
         by_key: dict[str, dict] = {}
+        stats = {"added": 0, "drafts_created": 0, "fields_set": 0, "cleared": 0, "archived": 0}
         for it in board:
             k = _item_key(it)
-            if k and k not in by_key:
+            if not k:
+                continue
+            if k not in by_key:
                 by_key[k] = it
+            elif k.startswith("draft:"):
+                # a second copy of one of our drafts (e.g. two syncs at once): keep the first
+                self.gh("project", "item-archive", str(self.number), "--owner", self.owner, "--id", it["id"])
+                stats["archived"] += 1
         wants = desired(data)
         wanted = {w.key for w in wants}
-        stats = {"added": 0, "drafts_created": 0, "fields_set": 0, "cleared": 0, "archived": 0}
 
         for w in wants:
             it = by_key.get(w.key) or by_key.get(w.key.replace("draft:", "draft-title:"))
@@ -295,9 +321,12 @@ class Sync:
                     if c.get("id"):
                         self.gh("project", "item-edit", "--id", c["id"], "--title", w.title, "--body", w.body)
             for name, value in w.fields.items():
+                if name == "Status" and value is not None:
+                    opt = status_option(fields["Status"], value)
+                    value = opt["name"] if opt else value
                 if current.get(name) != value and not (it is None and value is None):
-                    self.set_field(pid, item_id, fields[name], value)
-                    stats["fields_set"] += 1
+                    if self.set_field(pid, item_id, fields[name], value):
+                        stats["fields_set"] += 1
 
         for k, it in by_key.items():
             if k in wanted:
@@ -323,25 +352,39 @@ class Sync:
             out = self.gh("api", "graphql", "-f", f"query={query}", "-f", f"login={self.owner}",
                           "-F", f"n={self.number}", write=False)
             names = {v["name"] for v in json.loads(out)["data"]["user"]["projectV2"]["views"]["nodes"]}
-            rest_fields = json.loads(self.gh("api", f"users/{OWNER_ID}/projectsV2/{self.number}/fields?per_page=100",
-                                             write=False))
-            ids = {f["name"]: f["id"] for f in rest_fields}
         except (RuntimeError, KeyError, TypeError, json.JSONDecodeError) as exc:
-            self.log.append(f"# warning: could not read views ({exc}); create them by hand")
+            self.log.append(f"# warning: could not list views ({exc}); create them by hand")
             return 0
+        missing = [v for v in VIEWS if v[0] not in names]
+        if not missing:
+            return 0
+        ids: dict[str, int] = {}
+        try:
+            rest = json.loads(self.gh("api", f"users/{self.owner}/projectsV2/{self.number}/fields?per_page=100",
+                                      write=False))
+            ids = {f["name"]: f["id"] for f in rest}
+        except (RuntimeError, KeyError, TypeError, json.JSONDecodeError) as exc:
+            self.log.append(f"# warning: could not read field ids ({exc}); views will not be grouped")
         made = 0
-        for name, layout, flt, group in VIEWS:
-            if name in names:
-                continue
-            args = ["api", "-X", "POST", f"users/{OWNER_ID}/projectsV2/{self.number}/views",
-                    "-f", f"name={name}", "-f", f"layout={layout}", "-f", f"filter={flt}"]
+        for name, layout, flt, group in missing:
+            body: dict = {"name": name, "layout": layout, "filter": flt}
             if group and group in ids:
-                args += ["-F", f"group_by[]={ids[group]}"]
-            try:
-                self.gh(*args)
-                made += 1
-            except RuntimeError as exc:
-                self.log.append(f"# warning: view {name!r} not created ({exc})")
+                body["group_by"] = [ids[group]]
+            if layout == "board" and "Status" in ids:
+                body["vertical_group_by"] = [ids["Status"]]
+            errors = []
+            for who in (str(OWNER_ID) if self.owner == OWNER else None, self.owner):
+                if who is None:
+                    continue
+                try:
+                    self.gh("api", "-X", "POST", f"users/{who}/projectsV2/{self.number}/views",
+                            "--input", "-", "--json-body", json.dumps(body))
+                    made += 1
+                    break
+                except RuntimeError as exc:
+                    errors.append(str(exc))
+            else:
+                self.log.append(f"# warning: view {name!r} not created: {' | '.join(errors)}")
         return made
 
 
