@@ -164,17 +164,17 @@ sprint:
     - id: S4
       milestone: V0.1
       title: Write the v0.1 scope, one table of matrix rows per board
-      status: doing
+      status: done
     - id: S6
       milestone: V0.1
       title: libdatax release tooling (changelog, version check, release pins, release.yml)
       issues: ["tfcollinsinc/libdatax#33"]
-      status: doing
+      status: done
     - id: S7
       milestone: P4
       title: Review the AD936x FastLock timed-tune design, then implement it on the fake Tick
       issues: ["#61", "tfcollinsinc/libdatax#35"]
-      status: doing
+      status: done
     - id: S5
       milestone: OPEN-DEPS
       title: Triage the ADRV9002/ZCU102 HIL failure or downgrade its row
