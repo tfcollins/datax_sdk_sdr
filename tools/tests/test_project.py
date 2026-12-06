@@ -175,6 +175,16 @@ def test_status_options_match_loosely_and_converge(plan):
     assert fake.writes == [] and stats["fields_set"] == 0
 
 
+def test_board_with_custom_status_workflow(plan):
+    fake = FakeGh()
+    fake.fields[0]["options"] = [{"id": n, "name": n} for n in (
+        "Todo", "Implementing", "Building", "Running tests", "Waiting for review", "Fixing", "Merged", "Done",
+        "Blocked")]
+    Sync(run=fake).sync(plan)
+    status = {i["title"].split("]")[0] + "]": i.get("status") for i in fake.items if i["title"].startswith("[")}
+    assert status["[P4]"] == "Implementing" and status["[RF-BENCH]"] == "Blocked" and status["[P3]"] == "Done"
+
+
 def test_duplicate_drafts_from_concurrent_runs_are_archived(plan):
     fake = FakeGh()
     Sync(run=fake).sync(plan)

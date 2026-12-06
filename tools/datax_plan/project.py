@@ -42,7 +42,7 @@ TEXT_FIELDS = ("Objective", "Deliverable", "Cycle")
 DATE_FIELDS = ("Start", "Target")
 PLAN_FIELDS = TEXT_FIELDS + DATE_FIELDS
 STATUS_BY_ITEM = {"todo": "Todo", "doing": "In Progress", "done": "Done", "carried": "Todo"}
-STATUS_BY_MILESTONE = {"done": "Done", "in_progress": "In Progress"}
+STATUS_BY_MILESTONE = {"done": "Done", "in_progress": "In Progress", "blocked": "Blocked"}
 ACTIVITY = {"doing": 3, "todo": 2, "carried": 2, "done": 1, "dropped": 0}
 DRAFT_TITLE = re.compile(r"^\[(?P<id>[\w.-]+)\] ")
 
@@ -160,17 +160,18 @@ def _draft_body(pid: str, lines: list[str]) -> str:
 
 STATUS_ALIASES = {
     "Todo": ("todo", "to do", "backlog", "not started"),
-    "In Progress": ("in progress", "doing", "in-progress", "active"),
+    "In Progress": ("in progress", "doing", "in-progress", "active", "implementing"),
+    "Blocked": ("blocked", "todo"),  # boards without a Blocked option fall back to Todo
     "Done": ("done", "complete", "completed", "closed"),
 }
 
 
 def status_option(f: dict, value: str) -> dict | None:
     """The Status option meaning `value`, matched loosely ("In progress", "Doing", ...)."""
-    names = {_norm(n) for n in (value, *STATUS_ALIASES.get(value, ()))}
-    for o in f.get("options") or []:
-        if _norm(o["name"]) in names:
-            return o
+    options = {_norm(o["name"]): o for o in f.get("options") or []}
+    for n in (value, *STATUS_ALIASES.get(value, ())):  # in order of preference
+        if _norm(n) in options:
+            return options[_norm(n)]
     return None
 
 Run = Callable[[list[str]], str]
