@@ -12,11 +12,36 @@ project learns.
 uv run --no-project --with-editable . datax-plan check     # validate, offline (CI runs this)
 uv run --no-project --with-editable . datax-plan summary   # one-page markdown status
 uv run --no-project --with-editable . datax-plan drift     # plan vs GitHub issues (needs gh)
+uv run --no-project --with-editable . datax-plan project --dry-run  # what the board sync would change
 ```
 
 `drift` reports facts the plan does not reflect yet: issues closed under a
 milestone still marked open, open issues the plan never mentions, a sprint
 past its end, a missed target, an overdue review. It changes nothing.
+
+## The board
+
+[DataX SDR project](https://github.com/users/tfcollins/projects/4) is a
+read-only view of this file, kept in step by `datax-plan project` (the
+`plan-project.yml` workflow runs it on every merge that touches the plan and
+once a day). Edit the plan, not the board; the next run puts plan fields
+back.
+
+- Every issue the plan names, in any repo, is on the board with
+  **Objective** and **Deliverable** (the plan milestone) set.
+- Sprint issues also get **Cycle** (the sprint id), **Start**/**Target**
+  (the sprint dates) and **Status** (todo, doing, done).
+- Each milestone, and each sprint item without an issue, is a draft item
+  titled `[ID] title`, so milestones appear on the roadmap.
+- Views, created once if missing: **Sprint board** (`has:cycle`, columns by
+  Status), **Roadmap** (`has:target`, grouped by Objective), **Plan by
+  deliverable** (table grouped by Deliverable).
+
+Status of issues outside the sprint, and all other fields (Codebase,
+Platform, Phase, Priority, Sprint), are not touched. The workflow needs the
+`PLAN_PROJECT_TOKEN` secret: a classic token with the `project` and `repo`
+scopes, because GitHub does not let fine-grained tokens or the Actions token
+write a user-owned project.
 
 ## Weekly review
 
