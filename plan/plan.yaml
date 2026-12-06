@@ -91,9 +91,10 @@ milestones:
     title: Timed API parity on the ADRV9361-Z7035
     status: in_progress
     exit: REQ-TEST-022 and REQ-TEST-031 on the Z7035
-    issues: ["#12", "#13", "#14"]
+    issues: ["#12", "#13", "#14", "#61"]
     remaining:
-      - libdatax image and hw-test.yml leg with Tick on lablp (no issue yet)
+      - libdatax image and hw-test.yml leg with Tick on lablp (#61)
+      - AD936x FastLock timed tunes in libdatax (design specs/2026-12-06-libdatax-p4-ad936x-fastlock-design.md, #61)
       - Close #13 now that D2 decided the VRT path
       - External PPS route for pps_in (#14)
       - RF-measured fastlock settle (#12, needs the RF bench)
@@ -105,13 +106,16 @@ milestones:
   - id: V0.1
     objective: O1
     title: v0.1 release on ZU11EG, Z7035 and ZC706
-    status: not_started
+    status: in_progress
     target: 2027-01-31
     depends_on: [P4]
+    scope: docs/release-v0-1.md
+    issues: ["tfcollinsinc/libdatax#33"]
     remaining:
-      - Define v0.1 scope per board (which matrix rows are in)
-      - Version scheme, tag and package for libdatax (C library and Python)
-      - Release pins per board and image
+      - Owner confirms the v0.1 scope and target (docs/release-v0-1.md)
+      - Merge the release tooling (tfcollinsinc/libdatax#33)
+      - Hash the Kuiper boot files in the ZC706 and Z7035 hw-test.yml legs (release_pins check gap)
+      - Release-candidate hw-test.yml run on one libdatax commit, release pins built
       - Run docs/checklists.md release checklist once
   - id: RF-BENCH
     objective: O3
@@ -150,7 +154,8 @@ sprint:
     - id: S2
       milestone: P4
       title: Open the issue and image recipe for the libdatax Tick leg on lablp
-      status: todo
+      issues: ["#61"]
+      status: doing
     - id: S3
       milestone: P4
       title: Route an external PPS to Tick pps_in on the Z7035
@@ -159,6 +164,16 @@ sprint:
     - id: S4
       milestone: V0.1
       title: Write the v0.1 scope, one table of matrix rows per board
+      status: doing
+    - id: S6
+      milestone: V0.1
+      title: libdatax release tooling (changelog, version check, release pins, release.yml)
+      issues: ["tfcollinsinc/libdatax#33"]
+      status: doing
+    - id: S7
+      milestone: P4
+      title: Review the AD936x FastLock timed-tune design, then implement it on the fake Tick
+      issues: ["#61"]
       status: todo
     - id: S5
       milestone: OPEN-DEPS
@@ -189,7 +204,7 @@ gaps:
     links: [OPEN-DEPS]
   - id: G5
     title: No issue for the Z7035 libdatax Tick leg
-    detail: Item 4 on the Z7035 platform page has no tracking issue.
+    detail: Item 4 on the Z7035 platform page had no tracking issue; now #61 (2026-12-06).
     impact: medium
     links: [P4]
 

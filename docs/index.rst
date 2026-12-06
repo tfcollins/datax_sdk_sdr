@@ -146,6 +146,7 @@ versions, how to run the suite, evidence). The per-repository view is :doc:`supp
    requirements-process
    checklists
    roadmap
+   release-v0-1
 
 .. toctree::
    :maxdepth: 1
