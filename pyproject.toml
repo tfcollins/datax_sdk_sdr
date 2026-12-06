@@ -3,10 +3,11 @@ name = "datax-support"
 version = "0.1.0"
 description = "Check and render DataX SDR support manifests"
 requires-python = ">=3.11"
-dependencies = ["jsonschema>=4.20"]
+dependencies = ["jsonschema>=4.20", "pyyaml>=6"]
 
 [project.scripts]
 datax-support = "datax_support.cli:main"
+datax-plan = "datax_plan.cli:main"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
@@ -17,7 +18,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 package-dir = {"" = "tools"}
-packages = ["datax_support", "datax_support.data"]
+packages = ["datax_support", "datax_support.data", "datax_plan"]
 include-package-data = true
 
 [tool.setuptools.package-data]

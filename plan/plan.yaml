@@ -1,0 +1,248 @@
+# DataX SDR SDK: living plan
+#
+# The high-level plan above the roadmap and the issue tracker. docs/roadmap.md
+# says what each phase must prove; GitHub issues track the work. This file
+# says what we are steering toward, what we do next, what worries us and what
+# we might do later, and it changes as the project learns.
+#
+# Rules (enforced by `datax-plan check`, see plan/README.md):
+# - Every id is unique. Milestones name an objective; sprint items and gaps
+#   name a milestone or objective that exists.
+# - Issue refs are "repo#N"; a bare "#N" means tfcollins/datax_sdk_sdr.
+# - Changes to this file go through a PR. The weekly review proposes edits;
+#   it never merges them.
+
+meta:
+  version: 1
+  owner: tfcollins
+  last_reviewed: 2026-12-06
+  review_cadence: weekly
+
+objectives:
+  - id: O1
+    title: Ship v0.1 on three boards
+    why: >
+      Phases P0-P3 are proven on hardware, but nothing is released. A tagged,
+      installable v0.1 with release pins per board is the first thing someone
+      outside the project can use, and it forces the release checklist to run
+      once.
+    success:
+      - Tagged libdatax release with a changelog (REQ-DOC-008).
+      - Release pins recorded per platform and image (README "Support evidence
+        and release pins").
+      - Release checklist run end to end, including the timed newcomer
+        walkthrough (docs/checklists.md).
+    status: active
+  - id: O2
+    title: Same timed API on every shipped board
+    why: >
+      P4's exit: the ZU11EG and Z7035 expose the same timed API, differing
+      only in hop mechanism and coherence capabilities. The ZC706 follows.
+    success:
+      - REQ-TEST-022 and REQ-TEST-031 green on the Z7035.
+      - libdatax timed control runs on the Z7035 and the ZC706, not only Tick.
+    status: active
+  - id: O3
+    title: RF-qualified evidence, not only digital evidence
+    why: >
+      Settle, phase coherence and timing against PPS are still configured or
+      inferred rather than measured. Every open RF item waits on a bench.
+    success:
+      - An RF bench (scope, spectrum analyser, PPS reference, cabling) on
+        tron and lablp.
+      - REQ-TEST-023, 031 and 032 have evidence artifacts.
+    status: blocked
+  - id: O4
+    title: Network plane and RF-sample offload
+    why: >
+      The long-range product: the radio as a streaming radiohead over the
+      network (P5, P6). Deliberately after v0.1.
+    success:
+      - NET_OFFLOAD_NIC flips on the ZU11EG (REQ-TEST-033 NIC tier).
+      - NET_OFFLOAD_SAMPLES flips (packetizer integrity at rated load).
+    status: later
+  - id: O5
+    title: A dependency chain others can build
+    why: >
+      The SDK links its repos by pinned vendored copies, Tick is pinned at
+      several versions across repos, and vrt49 and the libiio fork are not
+      public. Nobody outside can reproduce a build today.
+    success:
+      - vrt49 and the libiio daqiri work public or upstreamed.
+      - One Tick revision per release across libdatax, hopcap and vrt49.
+      - hopcap consumes its submodules unmodified.
+    status: active
+
+milestones:
+  - id: P3
+    objective: O2
+    title: Timed control and timed streams on the ZU11EG
+    status: done
+    done: 2026-12-01
+    evidence: docs/roadmap.md#p3-timed-control-adrv9009-zu11eg
+    issues: ["#28"]
+  - id: P3-follow
+    objective: O2
+    title: RX mid-stream gating on the ZU11EG
+    status: in_progress
+    issues: ["#39"]
+  - id: P4
+    objective: O2
+    title: Timed API parity on the ADRV9361-Z7035
+    status: in_progress
+    exit: REQ-TEST-022 and REQ-TEST-031 on the Z7035
+    issues: ["#12", "#13", "#14"]
+    remaining:
+      - libdatax image and hw-test.yml leg with Tick on lablp (no issue yet)
+      - Close #13 now that D2 decided the VRT path
+      - External PPS route for pps_in (#14)
+      - RF-measured fastlock settle (#12, needs the RF bench)
+  - id: ZC706-timed
+    objective: O2
+    title: libdatax timed control on the ADRV9009/ZC706
+    status: not_started
+    issues: ["#11"]
+  - id: V0.1
+    objective: O1
+    title: v0.1 release on ZU11EG, Z7035 and ZC706
+    status: not_started
+    target: 2027-01-31
+    depends_on: [P4]
+    remaining:
+      - Define v0.1 scope per board (which matrix rows are in)
+      - Version scheme, tag and package for libdatax (C library and Python)
+      - Release pins per board and image
+      - Run docs/checklists.md release checklist once
+  - id: RF-BENCH
+    objective: O3
+    title: RF bench on tron and lablp
+    status: blocked
+    blocked_on: lab equipment and cabling (owner action)
+    issues: ["#7", "#8", "#9", "#12"]
+  - id: OPEN-DEPS
+    objective: O5
+    title: Public, upstreamed dependency chain
+    status: not_started
+    issues: ["#10", "#20"]
+  - id: P5
+    objective: O4
+    title: Network plane through vrt49
+    status: later
+    issues: ["#17"]
+  - id: P6
+    objective: O4
+    title: VITA 49.2 RF-sample offload
+    status: later
+    issues: ["#18", "#19"]
+
+# The next sprint: small enough to finish in two weeks.
+sprint:
+  id: S-2026-12-08
+  start: 2026-12-08
+  end: 2026-12-19
+  goal: Close P3's follow-up and get libdatax timed control onto the Z7035.
+  items:
+    - id: S1
+      milestone: P3-follow
+      title: RX mid-stream gating, AXIS RX DMA and libiio short blocks
+      issues: ["#39"]
+      status: todo
+    - id: S2
+      milestone: P4
+      title: Open the issue and image recipe for the libdatax Tick leg on lablp
+      status: todo
+    - id: S3
+      milestone: P4
+      title: Route an external PPS to Tick pps_in on the Z7035
+      issues: ["#14"]
+      status: todo
+    - id: S4
+      milestone: V0.1
+      title: Write the v0.1 scope, one table of matrix rows per board
+      status: todo
+    - id: S5
+      milestone: OPEN-DEPS
+      title: Triage the ADRV9002/ZCU102 HIL failure or downgrade its row
+      issues: ["#16"]
+      status: todo
+
+gaps:
+  - id: G1
+    title: No release package or version
+    detail: libdatax has never been tagged; README says sources.json is not a release lock.
+    impact: high
+    links: [V0.1]
+  - id: G2
+    title: No RF bench
+    detail: Settle, MCS and scope-vs-PPS evidence (#7, #8, #9, #12) all wait on it.
+    impact: high
+    links: [RF-BENCH, O3]
+  - id: G3
+    title: Private dependencies
+    detail: vrt49 and the libiio daqiri fork are private; outside reproduction is impossible.
+    impact: high
+    links: [OPEN-DEPS]
+  - id: G4
+    title: Tick pinned at several versions
+    detail: libdatax, hopcap and vrt49 vendor different Tick revisions.
+    impact: medium
+    links: [OPEN-DEPS]
+  - id: G5
+    title: No issue for the Z7035 libdatax Tick leg
+    detail: Item 4 on the Z7035 platform page has no tracking issue.
+    impact: medium
+    links: [P4]
+
+risks:
+  - id: R1
+    title: Z7035 10G GTX wrapper
+    detail: Highest-risk item on the roadmap; may slip alone. Fallback is PS GigE.
+    likelihood: high
+    impact: medium
+    mitigation: Keep P5 exit on the ZU11EG; the Z7035 10G row is optional.
+    links: [P5]
+  - id: R2
+    title: One board per lab place
+    detail: tron, lablp and nemo are single boards; one dead board stops a phase gate.
+    likelihood: medium
+    impact: high
+    mitigation: Note spares; keep stock-image legs so a reflash recovers a place.
+    links: [O1]
+  - id: R3
+    title: Scope creep into the network API before v0.1
+    detail: P5/P6 infrastructure is attractive and partly built.
+    likelihood: medium
+    impact: high
+    mitigation: Network API work waits for V0.1 unless this plan is changed on purpose.
+    links: [O4, V0.1]
+
+ideas:
+  - id: I1
+    title: Network control API (remote libdatax over vrt49)
+    note: Deferred until after v0.1 (decision D3).
+  - id: I2
+    title: 100G VCU118 + DAQ3 tier with the libiio daqiri backend
+    note: Already sketched as P6; needs a lab place for the 100G NIC (#19).
+  - id: I3
+    title: More boards (AD9081/ZCU102, ADRV9002/ZCU102, FMCOMMS2/ZCU102)
+    note: Tick already targets the AD9081/ZCU102.
+  - id: I4
+    title: Tick kernel fast path (bulk submit, IRQ completions)
+    note: API-neutral by design; improves P3+ latency.
+  - id: I5
+    title: Management deck generated from this file
+    note: One command that renders objectives, milestone status and the sprint as slides.
+
+decisions:
+  - id: D1
+    date: 2026-11-24
+    title: Tick on core_clk_a on the ZU11EG timed-dma image
+    why: Removes the 7-11 ppm drift between Tick and the converter clock (#40).
+  - id: D2
+    date: 2026-12-01
+    title: VRT framer path is the Z7035's timed-streaming path
+    why: STREAM_GATE and TIMESTAMPS are already validated there (#13). Reversible.
+  - id: D3
+    date: 2026-12-06
+    title: Finish P4 and ship v0.1 on three boards before the network API
+    why: Recommendation from the SDK analysis; proposed in this plan, confirm in review.
