@@ -29,6 +29,9 @@ jobs:
       - name: Unit tests
         run: python -m pytest -q
 
+      - name: Living plan is valid
+        run: datax-plan check
+
       - name: Fixture manifests pass the check
         run: |
           for f in tools/tests/fixtures/*.support.json; do
