@@ -189,7 +189,14 @@ What is still open (tracked as #12-#14):
 3. An external PPS route for `pps_in` (#14). The hopcap image times the VRT
    stream from a PPS generated in the fabric.
 4. A libdatax image and `hw-test.yml` leg with Tick on this board, so the P3a
-   timed suite can run here.
+   timed suite can run here. The image and FastLock hardware tests are merged
+   (libdatax #36), and on 2026-12-07 every FastLock hardware test passed in a
+   manual bench run on `lablp` (run 6, SD boot, libdatax #40). That is bench
+   evidence, not CI: the existing `lablp` leg boots catalog Kuiper, where the
+   FastLock tests skip, so a leg that boots hopcap's `adrv9361` image is still
+   to come (#61). Also open from the bench runs: about 6% and 20% of the VRT
+   packets the board sent in the two tier-2 runs never reached the host, with
+   no drops recorded.
 5. Runbook (REQ-DOC-004): done. See [Runbook](#runbook) above, which covers both
    the stock-image SDK flow and the runtime-loaded Tick and hopcap images.
 

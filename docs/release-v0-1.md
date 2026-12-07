@@ -47,7 +47,7 @@ accident. The release procedure and tooling live in libdatax: `RELEASING.md`,
 |---|---|---|
 | immediate RX/TX streaming | stock Kuiper | in |
 | SDK timed control and timed GPIO | hopcap `adrv9361` image loaded at runtime (#61) | stretch |
-| FastLock timed tunes | hopcap `adrv9361` image loaded at runtime (#61) | stretch (design: `specs/2026-12-06-libdatax-p4-ad936x-fastlock-design.md`) |
+| FastLock timed tunes | hopcap `adrv9361` image loaded at runtime (#61) | stretch (design: `specs/2026-12-06-libdatax-p4-ad936x-fastlock-design.md`); hardware tests pass on the bench (2026-12-07), CI leg pending |
 | VRT timed capture and timestamps | hopcap `adrv9361` | out: validated by hopcap below the SDK, not through libdatax |
 
 The Z7035 stretch rows are P4's exit. If they miss the freeze, v0.1 still ships on
