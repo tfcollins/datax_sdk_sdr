@@ -73,11 +73,17 @@ that costs.
   (CI [run 46372757213](https://github.com/tfcollins/hopcap/actions/runs/46372757213)).
   The hop latency is a Tick-to-RF-tone timing measurement, not the
   RF-measured settle of REQ-TEST-031.
-- **libdatax timed control: bench-tested, not yet in CI.** The stock image
-  has no Tick. libdatax now boots hopcap's `adrv9361` image loaded at runtime
-  (libdatax #36), and on 2026-12-07 its FastLock timed-tune hardware tests all
-  passed on `lablp` (run 6, libdatax #40). The `hw-test.yml` leg that boots
-  this image is still to come (#61), so the matrix rows are not flipped.
+- **libdatax timed control and FastLock timed tunes (validated
+  2026-12-07).** The stock image has no Tick, so libdatax's `lablp-adrv9361`
+  leg of `hw-test.yml` boots `lablp` and loads hopcap's `adrv9361` image at
+  runtime (libdatax #41). Its first run on `main` passed the FastLock suite 8/8
+  ([run 47901867642](https://github.com/tfcollinsinc/libdatax/actions/runs/47901867642)). Staged tables, 8 timed tunes 1 ms apart with the
+  reporting tune executed on its requested tick, `late_count` unchanged, and
+  immediate LO writes refused while staged. The `fastlock-hop` and `sdk-timed`
+  rows are *validated* (libdatax #42,
+  [evidence](https://github.com/tfcollinsinc/libdatax/blob/main/docs/evidence/ci/2026-12-07-lablp-adrv9361/README.md)).
+  Timed GPIO through libdatax is not claimed on this board, because the leg
+  does not test it. Tick's own timed GPIO is validated by `lablp-repeat-hil.yml`.
 - **libiio UDP sample mode sent from PL Ethernet** ([libiio UDP sample mode from PL Ethernet](https://github.com/tfcollins/vrt49/blob/main/docs/iiod-udp/platforms/z7035.md#hardware-runs), private
   repository): validated in vrt49 CI on an opt-in `IIOD_UDP_ENABLE=1` image
   over the 1G SFP, RX1 I/Q at 20 MSPS, DAQIRI socket engine, MTU 1500
@@ -196,15 +202,16 @@ What is still open (tracked as #12-#14):
    possible later.
 3. An external PPS route for `pps_in` (#14). The hopcap image times the VRT
    stream from a PPS generated in the fabric.
-4. A libdatax image and `hw-test.yml` leg with Tick on this board, so the P3a
-   timed suite can run here. The image and FastLock hardware tests are merged
-   (libdatax #36), and on 2026-12-07 every FastLock hardware test passed in a
-   manual bench run on `lablp` (run 6, SD boot, libdatax #40). That is bench
-   evidence, not CI: the existing `lablp` leg boots catalog Kuiper, where the
-   FastLock tests skip, so a leg that boots hopcap's `adrv9361` image is still
-   to come (#61). Also open from the bench runs: about 6% and 20% of the VRT
-   packets the board sent in the two tier-2 runs never reached the host, with
-   no drops recorded.
+4. A libdatax image and `hw-test.yml` leg with Tick on this board: **done
+   2026-12-07 (#61).** The `lablp-adrv9361` leg boots `lablp`, loads hopcap's
+   `adrv9361` image at runtime and runs the FastLock suite; its first run on
+   `main` passed 8/8 ([run 47901867642](https://github.com/tfcollinsinc/libdatax/actions/runs/47901867642)). Booting it over JTAG needed
+   labgrid-plugins #212 and removing the place's FSBL step. The tier-2 packet
+   gap seen on the bench (about 6% and 20% of board-sent VRT packets missing at
+   the host) is explained, not loss. The framer is enabled before the host
+   receiver binds its port, so the first packets go to a closed port. The
+   window is fixed, so short runs lose a larger share. hopcap #24 now records
+   the framer counters at the moment the receiver starts.
 5. Runbook (REQ-DOC-004): done. See [Runbook](#runbook) above, which covers both
    the stock-image SDK flow and the runtime-loaded Tick and hopcap images.
 

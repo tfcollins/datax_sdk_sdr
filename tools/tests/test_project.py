@@ -102,8 +102,9 @@ def test_desired_covers_every_plan_issue_and_milestone(plan):
     wants = {w.key: w for w in desired(plan)}
     assert "tfcollinsinc/libdatax#33" in wants
     assert wants["tfcollins/datax_sdk_sdr#61"].fields["Cycle"] == plan["sprint"]["id"]
-    # #61 is in S2 and S7 (both doing): In Progress, never downgraded
-    assert wants["tfcollins/datax_sdk_sdr#61"].fields["Status"] == "In Progress"
+    # #39 is in S1 (doing): In Progress; #61's sprint items are all done
+    assert wants["tfcollins/datax_sdk_sdr#39"].fields["Status"] == "In Progress"
+    assert wants["tfcollins/datax_sdk_sdr#61"].fields["Status"] == "Done"
     # milestone-only issues keep their Status (the plan does not own it)
     assert "Status" not in wants["tfcollins/datax_sdk_sdr#17"].fields
     assert wants["tfcollins/datax_sdk_sdr#17"].fields["Cycle"] is None

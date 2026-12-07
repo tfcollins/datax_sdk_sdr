@@ -97,10 +97,6 @@ milestones:
     exit: REQ-TEST-022 and REQ-TEST-031 on the Z7035
     issues: ["#12", "#13", "#14", "#61", "tfcollinsinc/libdatax#39", "tfcollinsinc/libdatax#40"]
     remaining:
-      - libdatax hw-test.yml leg with Tick on lablp (#61). The FastLock hardware tests now all pass on lablp in a manual bench run (run 6, 2026-12-07, SD boot, libdatax main with tfcollinsinc/libdatax#40; late_count 5 before and after the 8 hops). Runs 4 and 5 failed only the test's own late_count check, fixed by tfcollinsinc/libdatax#39 and #40. Not CI evidence yet - the matrix rows stay unflipped until the CI leg runs green
-      - The existing lablp hw-test.yml leg boots catalog Kuiper, so the FastLock tests skip there; a new leg must boot hopcap's adrv9361 image (in progress, 2026-12-07)
-      - JTAG U-Boot bootstrap on lablp fails at PS register 0xF8007080 (hopcap run 47806391548, 2026-12-07); the bench runs boot from SD instead. Matters if the new CI leg boots over JTAG
-      - Tier-2 packet gap - about 6% (B1) and 20% (B2) of the VRT packets the board sent never reached the host, with no recorded drops; cause unknown (investigation started 2026-12-07)
       - Complete #13's remaining validation prerequisites for a libdatax Tick+VRT lablp leg; D2 records the path decision but does not close the issue
       - External PPS route for pps_in (#14)
       - RF-measured fastlock settle (#12, needs the RF bench)
@@ -163,13 +159,14 @@ sprint:
       status: done
     - id: S8
       milestone: P4
-      title: lablp hw-test.yml leg that boots hopcap's adrv9361 image and runs the FastLock hardware tests; first green CI run
-      issues: ["#61"]
-      status: doing
+      title: lablp hw-test.yml leg that boots hopcap's adrv9361 image and runs the FastLock hardware tests; first green CI run (run 47901867642, 8/8, 2026-12-07; fastlock-hop and sdk-timed validated by tfcollinsinc/libdatax#42)
+      issues: ["#61", "tfcollinsinc/libdatax#41", "tfcollinsinc/libdatax#42", "tfcollins/labgrid-plugins#212"]
+      status: done
     - id: S9
       milestone: P4
-      title: Explain the tier-2 packet gap on lablp (6% and 20% of board-sent packets missing at the host, no drops recorded)
-      status: doing
+      title: Explain the tier-2 packet gap on lablp (6% and 20% of board-sent packets missing at the host, no drops recorded). Explained - the framer is enabled before the host receiver binds, so the first packets hit a closed port; a fixed window, so a larger share of short runs. tfcollins/hopcap#24 records the framer counters at receiver start
+      issues: ["tfcollins/hopcap#24"]
+      status: done
     - id: S10
       milestone: P4
       title: FastLock hardware tests green on the lablp bench (runs 4 to 6; late_count check fixed)
