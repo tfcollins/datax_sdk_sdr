@@ -106,11 +106,10 @@ Tick and a fastlock hop controller already ship inside vrt49's 1G SFP
 design for this board. Since 2026-11-26 the Tick-timed FastLock hop, the
 hop-gated VRT capture and (2026-11-30) sample-exact VRT timestamps are
 *validated* on `lablp` by hopcap's `hw-test-adrv9361.yml`, and Tick's own
-timed GPIO by `lablp-repeat-hil.yml`. libdatax FastLock timed tunes pass
-their hardware tests on `lablp` in a manual bench run (2026-12-07); a CI leg
-is still to come. What remains is listed on
-{doc}`platform-adrv9361-z7035`: libdatax timed control on this board,
-RF-measured settle, a libdatax leg on the VRT path (the board's timed-streaming
+timed GPIO by `lablp-repeat-hil.yml`. Since 2026-12-07 libdatax timed
+control and FastLock timed tunes are *validated* on `lablp` by the
+`lablp-adrv9361` leg of libdatax `hw-test.yml` (run 47901867642, 8/8). What
+remains is listed on {doc}`platform-adrv9361-z7035`: RF-measured settle, a libdatax leg on the VRT path (the board's timed-streaming
 path, #13), PPS route, runbook.
 **Exit**: REQ-TEST-022 + REQ-TEST-031
 on the Z7035 — at which point **both boards expose the same timed

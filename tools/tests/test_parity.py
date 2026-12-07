@@ -154,3 +154,22 @@ def test_committed_fragments_carry_no_parity_marker(name):
     text = (GENERATED / name).read_text(encoding="utf-8")
     found = [m for m in MARKERS if m in text]
     assert not found, f"{name}: {found} -- explain the gap in data/parity.json or add a reproduce entry"
+
+
+def test_per_feature_platform_key_applies_to_that_board_only():
+    m = _merge(
+        _manifest("a", "adrv9009-zu11eg", "sdk-timed", workflow="hw.yml"),
+        _manifest("a", "adrv9361-z7035", "sdk-timed", workflow="hw.yml"),
+    )
+    entry = {
+        "repository": "o/a",
+        "command": "gh workflow run hw.yml",
+        "per_feature": {"adrv9361-z7035/sdk-timed": "gh workflow run hw.yml -f place=leg2"},
+    }
+    out = render_reproduce(m, vocab.load(), {"workflows": {"a/hw.yml": entry}})
+    rows = [line for line in out.splitlines()[2:] if "SDK timed control" in line]
+    assert len(rows) == 2
+    z7035 = next(r for r in rows if "ADRV9361-Z7035" in r)
+    zu11eg = next(r for r in rows if "ZU11EG" in r)
+    assert "-f place=leg2" in z7035
+    assert "leg2" not in zu11eg

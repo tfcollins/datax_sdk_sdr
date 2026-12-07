@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "How to re-run the workflow behind each validated support row. Keys are '<project>/<workflow>' as the manifests name them; 'per_platform' overrides 'command' for one board; 'per_feature' overrides both for one feature (a workflow input that selects a build variant). 'needs' says what the command needs beyond repository access. Commands only: no hosts, addresses or credentials. A validated row with no entry renders as NO-REPRODUCE and fails tools/tests/test_parity.py.",
+  "note": "How to re-run the workflow behind each validated support row. Keys are '<project>/<workflow>' as the manifests name them; 'per_platform' overrides 'command' for one board; 'per_feature' overrides both for one feature (a workflow input that selects a build variant), or for one board's feature when keyed '<platform>/<feature>'. 'needs' says what the command needs beyond repository access. Commands only: no hosts, addresses or credentials. A validated row with no entry renders as NO-REPRODUCE and fails tools/tests/test_parity.py.",
   "workflows": {
     "tick/hardware.yml": {
       "repository": "tfcollins/tick",
@@ -64,6 +64,10 @@
         "adrv9009-zu11eg": "gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=tron",
         "adrv9009-zc706": "gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=zc706",
         "adrv9361-z7035": "gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=lablp"
+      },
+      "per_feature": {
+        "adrv9361-z7035/fastlock-hop": "gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=lablp-adrv9361",
+        "adrv9361-z7035/sdk-timed": "gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=lablp-adrv9361"
       },
       "needs": "an owner dispatch on main: the public repository's lab runner refuses anything else"
     },

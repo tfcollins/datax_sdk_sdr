@@ -126,11 +126,15 @@ def reproduce_command(
     reproduce: dict, project: str, workflow: str | None, platform: str, feature: str | None = None
 ) -> dict | None:
     """The command that re-runs one validated row: 'per_feature' (a workflow input that selects
-    a build variant) wins over 'per_platform', which wins over 'command'."""
+    a build variant) wins over 'per_platform', which wins over 'command'. A 'per_feature' key
+    '<platform>/<feature>' applies to that board only and wins over a bare '<feature>' key."""
     entry = reproduce["workflows"].get(f"{project}/{workflow}")
     if entry is None:
         return None
-    command = entry.get("per_feature", {}).get(feature) if feature else None
+    per_feature = entry.get("per_feature", {})
+    command = None
+    if feature:
+        command = per_feature.get(f"{platform}/{feature}", per_feature.get(feature))
     if command is None:
         command = entry.get("per_platform", {}).get(platform, entry.get("command"))
     if command is None:
