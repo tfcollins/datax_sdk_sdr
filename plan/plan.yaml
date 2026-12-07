@@ -15,7 +15,7 @@
 meta:
   version: 1
   owner: tfcollins
-  last_reviewed: 2026-12-06
+  last_reviewed: 2026-12-07
   review_cadence: weekly
 
 objectives:
@@ -87,7 +87,7 @@ milestones:
     status: in_progress
     issues: ["#39", "tfcollins/libiio#8", "tfcollinsinc/libdatax#37"]
     remaining:
-      - Merge the libiio short-block support (tfcollins/libiio#8), then bump libdatax's libiio pin so CI runs test_stream_rx_short
+      - libiio short blocks merged and pinned in libdatax (libiio 5f71e53, tfcollinsinc/libdatax#38, 2026-12-07); software side done (tfcollinsinc/libdatax#37)
       - Image - an AXIS-source RX DMA with tlen reporting; tick_fifo_tag_adapter drives tlast on gate close
       - Lift the -ENOTSUP on queue_stream_gate for RX once the image ends blocks on tlast
   - id: P4
@@ -97,7 +97,7 @@ milestones:
     exit: REQ-TEST-022 and REQ-TEST-031 on the Z7035
     issues: ["#12", "#13", "#14", "#61"]
     remaining:
-      - libdatax hw-test.yml leg with Tick on lablp (#61); the adrv9361 image and FastLock hardware tests are merged (tfcollinsinc/libdatax#36), first bench run pending (lablp's microSD failed 2026-12-05 to 12-06, reseated)
+      - libdatax hw-test.yml leg with Tick on lablp (#61); the adrv9361 image and FastLock hardware tests are merged (tfcollinsinc/libdatax#36, 2026-12-07), first bench run pending. The 2026-12-06 nightly lablp kuiper leg failed at "lablp, catalog Kuiper image" (microSD trouble 12-05 to 12-06); lablp health needs confirming first
       - Close #13 now that D2 decided the VRT path
       - External PPS route for pps_in (#14)
       - RF-measured fastlock settle (#12, needs the RF bench)
@@ -156,7 +156,12 @@ sprint:
     - id: S2
       milestone: P4
       title: Open the issue and image recipe for the libdatax Tick leg on lablp
-      issues: ["#61", "tfcollinsinc/libdatax#36"]
+      issues: ["tfcollinsinc/libdatax#36"]
+      status: done
+    - id: S8
+      milestone: P4
+      title: First green lablp run of the Tick leg (FastLock hardware tests), after lablp boots the catalog image again
+      issues: ["#61"]
       status: doing
     - id: S3
       milestone: P4
@@ -175,7 +180,7 @@ sprint:
     - id: S7
       milestone: P4
       title: Review the AD936x FastLock timed-tune design, then implement it on the fake Tick
-      issues: ["#61", "tfcollinsinc/libdatax#35"]
+      issues: ["tfcollinsinc/libdatax#35"]
       status: done
     - id: S5
       milestone: OPEN-DEPS
@@ -186,7 +191,7 @@ sprint:
 gaps:
   - id: G1
     title: No release package or version
-    detail: libdatax has never been tagged; README says sources.json is not a release lock.
+    detail: Release tooling landed (tfcollinsinc/libdatax#33, release.yml green 2026-12-06), but no tag exists yet and the v0.1 scope awaits the owner.
     impact: high
     links: [V0.1]
   - id: G2
@@ -232,6 +237,14 @@ risks:
     impact: high
     mitigation: Network API work waits for V0.1 unless this plan is changed on purpose.
     links: [O4, V0.1]
+
+  - id: R4
+    title: Flaky timing test against the fake Tick
+    detail: test_fhm fails under host load (tfcollinsinc/libdatax#34); a flaky Tier 1 test erodes trust in the gate the release relies on.
+    likelihood: medium
+    impact: medium
+    mitigation: Fix before the release-candidate run; never skip it to get green.
+    links: [V0.1]
 
 ideas:
   - id: I1
