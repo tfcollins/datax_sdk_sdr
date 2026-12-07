@@ -3,7 +3,7 @@ DataX SDR SDK
 
 **A streaming-radiohead SDK for ADI SDR platforms.**
 
-DataX SDR SDK is a planned SDR-optimized API layered over the existing ADI
+DataX SDR SDK is an SDR-optimized API layered over the existing ADI
 IIO drivers and HDL reference designs. A small C core library
 (``libdatax``) with Python bindings wraps four building blocks —
 **libiio** for transport and control, with the DAQIRI high-rate receive
@@ -21,10 +21,11 @@ functions, not a register playground.
    proposal, API specification, and requirements definition for the SDK;
    every public API appears here before it is implemented (see
    :doc:`requirements-documentation`). The SDK core, ``libdatax``, exists:
-   immediate streaming (P2) is validated on three boards and timed control
-   (P3a) on the ADRV9009-ZU11EG. Timed streams (P3b) are built and pass
-   libdatax's hardware suite on the ZU11EG, with the matrix rows still to
-   flip; later phases are planned (:doc:`roadmap`).
+   immediate streaming (P2) is validated on three boards, and timed control
+   (P3a) and timed streams (P3b, exited 2026-12-01) on the ADRV9009-ZU11EG.
+   Timed control on the ADRV9361-Z7035 (P4) passes its FastLock hardware
+   tests on the bench and is waiting on its CI leg; later phases are planned
+   (:doc:`roadmap`).
 
 The gap this fills
 ------------------
@@ -56,20 +57,26 @@ Supported targets
      - Notes
    * - ADRV9009-ZU11EG on ADRV2CRR-FMC (``tron``)
      - **Validated**
-     - **Validated**: streaming, timed control
+     - **Validated**: streaming, timed control, timed streams
      - Tick scheduler and timed Talise FHM hop validated on silicon;
        vrt49 Corundum 10G VITA 49.2 path; hopcap runs the timed hop
-       with hardware-gated capture end to end. libdatax streams and runs
-       timed GPIO, FHM timed tunes, device time and MCS verification.
+       with hardware-gated capture end to end; libiio UDP sample mode sent
+       from PL Ethernet over 10G (vrt49 CI). libdatax streams and runs
+       timed GPIO, FHM timed tunes, device time and MCS verification, plus
+       ``start_at``, TX stream gating and RX block timestamps on the
+       ``timed-dma`` image.
        See :doc:`platform-adrv9009-zu11eg`.
    * - ADRV9361-Z7035 on ADRV1CRR-FMC (``lablp``)
      - **Validated**
      - **Validated**: streaming
      - Tick timed GPIO, the Tick-timed AD936x FastLock hop, hop-gated
        VITA 49.2 capture over 1G and sample-exact VRT timestamps are
-       validated on silicon (Tick and hopcap CI); RF-measured hop settling
-       is still open. libdatax streams on the stock Kuiper image; its timed
-       control has not run here. See :doc:`platform-adrv9361-z7035`.
+       validated on silicon (Tick and hopcap CI), and libiio UDP sample
+       mode sent from PL Ethernet over 1G is validated in vrt49 CI;
+       RF-measured hop settling is still open. libdatax streams on the stock
+       Kuiper image. Its FastLock timed tunes passed their hardware tests on
+       the bench (2026-12-07); the CI leg that makes them *validated* is in
+       progress. See :doc:`platform-adrv9361-z7035`.
    * - ADRV9009 on ZC706 (``nemo``)
      - **Validated** (timed GPIO)
      - **Validated**: streaming
