@@ -85,7 +85,11 @@ milestones:
     objective: O2
     title: RX mid-stream gating on the ZU11EG
     status: in_progress
-    issues: ["#39"]
+    issues: ["#39", "tfcollins/libiio#8", "tfcollinsinc/libdatax#37"]
+    remaining:
+      - Merge the libiio short-block support (tfcollins/libiio#8), then bump libdatax's libiio pin so CI runs test_stream_rx_short
+      - Image - an AXIS-source RX DMA with tlen reporting; tick_fifo_tag_adapter drives tlast on gate close
+      - Lift the -ENOTSUP on queue_stream_gate for RX once the image ends blocks on tlast
   - id: P4
     objective: O2
     title: Timed API parity on the ADRV9361-Z7035
@@ -93,8 +97,7 @@ milestones:
     exit: REQ-TEST-022 and REQ-TEST-031 on the Z7035
     issues: ["#12", "#13", "#14", "#61"]
     remaining:
-      - libdatax image and hw-test.yml leg with Tick on lablp (#61)
-      - AD936x FastLock timed tunes in libdatax (design specs/2026-12-06-libdatax-p4-ad936x-fastlock-design.md, #61)
+      - libdatax hw-test.yml leg with Tick on lablp (#61); the adrv9361 image and FastLock hardware tests are merged (tfcollinsinc/libdatax#36), first bench run pending (lablp's microSD failed 2026-12-05 to 12-06, reseated)
       - Close #13 now that D2 decided the VRT path
       - External PPS route for pps_in (#14)
       - RF-measured fastlock settle (#12, needs the RF bench)
@@ -113,7 +116,6 @@ milestones:
     issues: ["tfcollinsinc/libdatax#33"]
     remaining:
       - Owner confirms the v0.1 scope and target (docs/release-v0-1.md)
-      - Merge the release tooling (tfcollinsinc/libdatax#33)
       - Hash the Kuiper boot files in the ZC706 and Z7035 hw-test.yml legs (release_pins check gap)
       - Release-candidate hw-test.yml run on one libdatax commit, release pins built
       - Run docs/checklists.md release checklist once
@@ -149,8 +151,8 @@ sprint:
     - id: S1
       milestone: P3-follow
       title: RX mid-stream gating, AXIS RX DMA and libiio short blocks
-      issues: ["#39"]
-      status: todo
+      issues: ["#39", "tfcollins/libiio#8", "tfcollinsinc/libdatax#37"]
+      status: doing
     - id: S2
       milestone: P4
       title: Open the issue and image recipe for the libdatax Tick leg on lablp
