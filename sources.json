@@ -37,10 +37,10 @@
     "libdatax": {
       "repository": "tfcollinsinc/libdatax",
       "branch": "main",
-      "revision": "6f7ff63e38e9bd1fe1281c1c52986b50c085f17e",
+      "revision": "88db87cc72c1b8d80999f9e8d1c2ca43799cc7af",
       "path": "support.json",
       "private": false,
-      "why": "main after #30 (ZU11EG timed-tx claims TX_ARM) on top of #29 (P3b phase exit: timed-capture, stream-gate and timestamps validated by hw-test.yml on the timed-dma image)"
+      "why": "main after #42 (ADRV9361-Z7035 fastlock-hop and sdk-timed validated by the lablp-adrv9361 leg of hw-test.yml, run 47901867642)"
     }
   }
 }
