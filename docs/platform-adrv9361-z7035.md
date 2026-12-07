@@ -73,8 +73,16 @@ that costs.
   (CI [run 46372757213](https://github.com/tfcollins/hopcap/actions/runs/46372757213)).
   The hop latency is a Tick-to-RF-tone timing measurement, not the
   RF-measured settle of REQ-TEST-031.
-- **libdatax timed control has not run here.** The stock image has no Tick,
-  and no SDK image with the Tick bitstream exists for libdatax to boot.
+- **libdatax timed control: bench-tested, not yet in CI.** The stock image
+  has no Tick. libdatax now boots hopcap's `adrv9361` image loaded at runtime
+  (libdatax #36), and on 2026-12-07 its FastLock timed-tune hardware tests all
+  passed on `lablp` (run 6, libdatax #40). The `hw-test.yml` leg that boots
+  this image is still to come (#61), so the matrix rows are not flipped.
+- **libiio UDP sample mode sent from PL Ethernet** ([libiio UDP sample mode from PL Ethernet](https://github.com/tfcollins/vrt49/blob/main/docs/iiod-udp/platforms/z7035.md#hardware-runs), private
+  repository): validated in vrt49 CI on an opt-in `IIOD_UDP_ENABLE=1` image
+  over the 1G SFP, RX1 I/Q at 20 MSPS, DAQIRI socket engine, MTU 1500
+  (run 47398217063). Raw DPDK/ibverbs engines, larger MTUs and higher rates
+  are not qualified.
 - **1G SFP network path** (1000BASE-X; at 61.44 MSPS the
   `vrt49_frame_throttle` forwards one frame in three, about 0.68 Gb/s
   on the wire; GPSDO 1PPS timestamping) and a CCFMC LVDS variant

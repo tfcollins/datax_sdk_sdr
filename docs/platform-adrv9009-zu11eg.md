@@ -64,6 +64,12 @@ path, and the hopcap application.
   [hardware results](https://github.com/tfcollins/vrt49/blob/main/doc/source/tutorials/hw-results-zu11eg.md),
   [project page](https://github.com/tfcollins/vrt49/blob/main/doc/source/projects/adrv9009zu11eg.md)
   (private repository).
+- **libiio UDP sample mode sent from PL Ethernet**
+  ([hardware runs](https://github.com/tfcollins/vrt49/blob/main/docs/iiod-udp/platforms/zu11eg.md#hardware-runs),
+  private repository): validated in vrt49 CI on an opt-in `IIOD_UDP_ENABLE=1`
+  image over the 10G SFP+, RX0 I/Q at 245.76 MSPS (7.86 Gb/s), DAQIRI socket
+  engine, MTU 1500 (runs 47319545720 and 47409843118). Raw DPDK/ibverbs
+  engines and MTU 9000 are not qualified.
 - **hopcap, end to end**: Tick fires the FHM GPIO; `vrt49_fhm_hop_ctrl`
   closes sample admission, waits a settle delay, emits a hardware
   Context packet carrying the hop frequency and epoch, then opens a

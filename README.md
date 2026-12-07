@@ -23,16 +23,22 @@ each platform; targeting a board does not imply feature parity.
 [Platform parity](docs/platform-parity.md) compares each board with the
 ZU11EG reference and lists the command that re-runs every validated row.
 
-Where the SDK stands (2026-11-30, detail in the [roadmap](docs/roadmap.md)):
+Where the SDK stands (2026-12-07, detail in the [roadmap](docs/roadmap.md)
+and the [living plan](plan/plan.yaml)):
 
-- libdatax immediate streaming (P2) is validated on all three boards, and
-  timed control (P3a) on the ZU11EG.
-- Timed streams (P3b) are built and pass libdatax's hardware suite on the
-  ZU11EG `timed-dma` image; the matrix rows flip at phase exit.
-- Below the SDK, Tick timed GPIO is validated on all three boards, and the
-  Z7035 also has a validated Tick-timed FastLock hop with gated VRT capture
-  and sample-exact VRT timestamps. libdatax timed control has not run on the
-  Z7035 or ZC706.
+- libdatax immediate streaming (P2) is validated on all three boards.
+- On the ZU11EG, libdatax timed control (P3a) and timed streams (P3b:
+  `start_at`, TX stream gating, RX block timestamps) are validated in CI;
+  P3b exited on 2026-12-01.
+- On the Z7035 (P4), libdatax's FastLock timed-tune hardware tests passed on
+  the `lablp` bench on 2026-12-07. That is not CI evidence yet: the CI leg
+  that boots the Tick image is still being added. libdatax timed control has
+  not run on the ZC706.
+- Below the SDK, Tick timed GPIO is validated on all three boards. The ZU11EG
+  (`tron`) and the Z7035 (`lablp`) both have VITA 49.2 framing in the FPGA
+  with Tick-timed hopping and gated capture (hopcap CI), and both have libiio
+  UDP sample mode sent from PL Ethernet validated in vrt49 CI (10G on the
+  ZU11EG, 1G on the Z7035).
 
 ## Integration hub
 
