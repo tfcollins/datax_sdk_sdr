@@ -154,29 +154,32 @@ ctest --test-dir build -R '^stream_timed_test_gate_rx_enotsup$' --output-on-fail
 The test passes while RX gating is unsupported. When support lands, this is the
 test whose expectation changes.
 
-**Where a short RX block is lost.** These are the G6 findings, with code
-locations at the libiio fork revision libdatax pins (`pins.json`, `6534f14`):
+**Short-block transport status.** The current libdatax pin is still
+`6534f14`, so the published reproduction above and this board's current image
+remain unsupported. The transport prerequisite itself is now merged as
+[libiio#8](https://github.com/tfcollins/libiio/pull/8), commit
+[`5f71e535`](https://github.com/tfcollins/libiio/commit/5f71e5351be729df7d2371868b4fd73390132f8b)
+on `feature/daqiri-udp`.
 
 | Layer | Status | Location |
 |---|---|---|
-| HDL, AXIS-source `axi_dmac` | Reports an early-`tlast` length (`PARTIAL_XFER_LEN`). This board's RX DMA has a FIFO source (`DMA_TYPE_SRC 2`), so its block design must change. | hopcap `timed-dma` profile |
+| HDL, AXIS-source `axi_dmac` | Still required: an early-`tlast` length (`PARTIAL_XFER_LEN`) needs an AXIS-source RX DMA. This board's current DMA has a FIFO source (`DMA_TYPE_SRC 2`). | hopcap `timed-dma` profile |
 | ADI Linux 6.1 IIO dmaengine buffer | Passes: `bytes_used -= residue` on the dequeued block. | — |
-| libiio v1 local backend | Fails: refuses a short RX enqueue (`-EINVAL`, "MMAP interface only supports bytes_used on TX"), and the mmap dequeue does not keep `bytes_used`. | `local-mmap.c:185-189`, `local_dequeue_mmap_block()` (`:220`) |
-| iiod block protocol | Fails: the dequeue response always carries the whole block, with no length field. | `iiod/responder.c:442-443` |
-| libiio v1 API | Fails: `iio_block` has no `bytes_used` getter. | `include/iio/iio.h` |
+| libiio v1 local backend | Implemented in libiio#8: preserves mmap dequeue length and accepts short RX blocks. libdatax has not pinned it yet. | `local-mmap.c` |
+| iiod block protocol | Implemented in libiio#8: propagates the dequeued payload length. libdatax has not pinned it yet. | `iiod/responder.c` |
+| libiio v1 API | Implemented in libiio#8: `iio_block_get_bytes_used()`. libdatax has not pinned it yet. | `include/iio/iio.h` |
 
-**Prerequisites.** None of these is scheduled.
-- A hopcap `timed-dma` rebuild with an AXIS-source RX DMA that ends a transfer on
+**Remaining prerequisites.**
+- Pin libdatax to the merged libiio revision and retain its existing
+  short-block RX-path coverage.
+- Rebuild hopcap `timed-dma` with an AXIS-source RX DMA that ends a transfer on
   gate close.
-- libiio fork changes: keep `bytes_used` on dequeue and accept short RX enqueues
-  in the local backend, a dequeue-response length field in iiod (a protocol
-  version bump), and an `iio_block` `bytes_used` getter.
-- Short-block handling in libdatax's RX path.
 
 **Acceptance.**
-1. An `iiod-emu` test of a short RX block round trip. No such test exists at
-   `6534f14`; it comes with the libiio change.
-2. A run on `tron` with the rebuilt image.
+1. Run libiio#8's direct and iiod-emulator short-block coverage through the
+   libdatax pin.
+2. Run `tron` with the rebuilt image.
+
 
 **Pass:** `queue_stream_gate` on RX closes the stream mid-stream, and the block
 arrives with its true `bytes_used`.
