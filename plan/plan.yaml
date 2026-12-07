@@ -98,7 +98,7 @@ milestones:
     issues: ["#12", "#13", "#14", "#61"]
     remaining:
       - libdatax hw-test.yml leg with Tick on lablp (#61); the adrv9361 image and FastLock hardware tests are merged (tfcollinsinc/libdatax#36, 2026-12-07), first CI-leg run pending. After the microSD reseat a manual FastLock run passed 7 of 8 hardware cases (#61, 2026-12-07). Current blocker: lablp's JTAG U-Boot bootstrap fails at PS register 0xF8007080 (MMU section translation fault) on every cold boot (hopcap run 47806391548, 2026-12-07; recorded on #61)
-      - Close #13 now that D2 decided the VRT path
+      - Complete #13's remaining validation prerequisites for a libdatax Tick+VRT lablp leg; D2 records the path decision but does not close the issue
       - External PPS route for pps_in (#14)
       - RF-measured fastlock settle (#12, needs the RF bench)
   - id: ZC706-timed
