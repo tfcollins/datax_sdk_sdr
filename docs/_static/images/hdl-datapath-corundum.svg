@@ -203,8 +203,8 @@
   <line x1="945" y1="418" x2="945" y2="384" class="arrow-ctl" marker-end="url(#hd-c)"/>
 
   <rect x="820" y="670" width="250" height="70" rx="8" class="box" fill="var(--adi-fill-hw)"/>
-  <text x="945" y="694" class="box-text" text-anchor="middle">QSFP+ cage</text>
-  <text x="945" y="712" class="box-desc" text-anchor="middle">10G today · 4-lane headroom</text>
+  <text x="945" y="694" class="box-text" text-anchor="middle">Dedicated SFP+ link</text>
+  <text x="945" y="712" class="box-desc" text-anchor="middle">10G full-duplex sample link</text>
 
   <!-- PS -> CSR fabric -->
   <line x1="818" y1="270" x2="763" y2="268" class="arrow-ctl" marker-end="url(#hd-c)"/>
@@ -213,7 +213,7 @@
   <!-- MVP DMA (grey, bypassed) -->
   <line x1="762" y1="530" x2="818" y2="370" class="arrow" marker-end="url(#hd-a)" stroke-dasharray="6,4"/>
 
-  <!-- PHY -> QSFP data -->
+  <!-- PHY -> SFP data -->
   <line x1="512" y1="708" x2="817" y2="706" class="arrow-data" marker-end="url(#hd-d)"/>
   <text x="664" y="698" class="arrow-label" text-anchor="middle">10GBASE-R</text>
 

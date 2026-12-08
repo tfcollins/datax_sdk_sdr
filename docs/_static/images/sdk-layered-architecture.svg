@@ -124,7 +124,7 @@
   <rect x="355" y="400" width="180" height="80" rx="8" class="box" fill="var(--adi-fill-mcu)"/>
   <text x="445" y="424" class="box-text" text-anchor="middle">Corundum NIC</text>
   <text x="445" y="442" class="box-desc" text-anchor="middle">mqnic_core_axi</text>
-  <text x="445" y="458" class="box-desc" text-anchor="middle">QSFP+ 10G · PTP-capable</text>
+  <text x="445" y="458" class="box-desc" text-anchor="middle">SFP+ 10G · PTP-capable</text>
 
   <rect x="555" y="400" width="180" height="80" rx="8" class="box-roadmap"/>
   <text x="645" y="424" class="box-text accent-text" text-anchor="middle">VITA-49 packetizer</text>
@@ -179,7 +179,7 @@
 
   <!-- Corundum → host NIC -->
   <line x1="355" y1="440" x2="272" y2="488" class="arrow" marker-end="url(#dx-arrow)"/>
-  <text x="308" y="472" class="arrow-label accent-text" text-anchor="middle">QSFP+ 10G</text>
+  <text x="308" y="472" class="arrow-label accent-text" text-anchor="middle">SFP+ 10G</text>
 
   <!-- datapath ↔ RF -->
   <line x1="735" y1="315" x2="798" y2="200" class="arrow" marker-end="url(#dx-arrow)"/>

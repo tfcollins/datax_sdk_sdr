@@ -90,7 +90,7 @@ and — most interesting here — an **application section** in the datapath
 where custom logic can source and sink packets.
 
 The upstream ADI HDL tree already ships a Corundum variant for the
-ADRV9009-ZU11EG (`make CORUNDUM=1`): a QSFP+ 10 Gb/s NIC alongside the
+ADRV9009-ZU11EG (`make CORUNDUM=1`): a dedicated-SFP+ 10 Gb/s NIC alongside the
 JESD204 datapath. Today that is a *network interface*, not a sample
 transport — the JESD samples still move through AXI-DMAC into PS DDR. The
 SDK treats it accordingly: in the MVP, Corundum is the control/telemetry
