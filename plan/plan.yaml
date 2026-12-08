@@ -174,8 +174,13 @@ sprint:
       status: done
     - id: S3
       milestone: P4
-      title: Route an external PPS to Tick pps_in on the Z7035
+      title: Route an external PPS to Tick pps_in on the Z7035. Owner bench action first - pick the PPS source and the Z7035 connector it enters on (asked 2026-12-08)
       issues: ["#14"]
+      status: todo
+    - id: S12
+      milestone: P4
+      title: Measure FastLock hop settle on RF on lablp. Owner bench action first - a scope or spectrum analyser cabled to lablp's TX/RX, and when it is free (asked 2026-12-08)
+      issues: ["#12"]
       status: todo
     - id: S4
       milestone: V0.1
