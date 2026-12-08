@@ -29,10 +29,10 @@
     "hopcap": {
       "repository": "tfcollins/hopcap",
       "branch": "main",
-      "revision": "d724b57be4f82c39f420c083d04ee5cd0d19b25c",
+      "revision": "7c9d0d6e7e8e6d0349f35cb058b11300d00b4849",
       "path": "support.json",
       "private": false,
-      "why": "main after #19 (ADRV9361-Z7035 VRT timestamps validated on lablp)"
+      "why": "main after #25 (corrects the ZU11EG support manifest to its dedicated SFP+ link)"
     },
     "libdatax": {
       "repository": "tfcollinsinc/libdatax",
