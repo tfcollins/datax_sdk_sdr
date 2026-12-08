@@ -97,7 +97,7 @@ milestones:
     exit: REQ-TEST-022 and REQ-TEST-031 on the Z7035
     issues: ["#12", "#13", "#14", "#61", "tfcollinsinc/libdatax#39", "tfcollinsinc/libdatax#40"]
     remaining:
-      - Complete #13's remaining validation prerequisites for a libdatax Tick+VRT lablp leg; D2 records the path decision but does not close the issue
+      - Complete #13's remaining validation prerequisites for a libdatax Tick+VRT lablp leg; D2 records the path decision but does not close the issue. Prerequisite 1 (how libdatax receives the VRT stream) is in progress on route (a), a VRT RX source inside libdatax (tfcollinsinc/libdatax#43, merged 2026-12-08); next is the binding on the adrv9361 image (framer endpoint, Tick/framer epoch, block timestamps) and the lablp leg
       - External PPS route for pps_in (#14)
       - RF-measured fastlock settle (#12, needs the RF bench)
   - id: ZC706-timed
@@ -191,6 +191,11 @@ sprint:
       title: Review the AD936x FastLock timed-tune design, then implement it on the fake Tick
       issues: ["tfcollinsinc/libdatax#35"]
       status: done
+    - id: S11
+      milestone: P4
+      title: libdatax receives the Z7035 VRT stream (#13 prerequisite 1, route (a)). The VRT RX source, VRT-to-Tick time and tests are done (tfcollinsinc/libdatax#43); next is the adrv9361 binding and a timed RX leg on lablp
+      issues: ["#13", "tfcollinsinc/libdatax#43"]
+      status: doing
     - id: S5
       milestone: OPEN-DEPS
       title: Triage the ADRV9002/ZCU102 HIL failure or downgrade its row
