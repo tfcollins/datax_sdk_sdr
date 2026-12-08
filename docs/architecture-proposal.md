@@ -42,7 +42,7 @@ Baseline constraints the design preserves and states honestly:
   maturity ({doc}`support-matrix`).
 - The `hdl_2026_r1` / Vivado 2025.1 cache-coherency issue is resolved;
   Tick and the ZU11EG Corundum variant share that release.
-- Corundum in the upstream ZU11EG design is a QSFP+ 10 Gb/s **NIC**
+- Corundum in the upstream ZU11EG design is an SFP+ 10 Gb/s **NIC**
   parallel to the JESD datapath. vrt49 adds the VITA 49.2 framer in
   front of it, so on the ZU11EG the NIC *is* a sample transport today.
 - The Tick Linux driver submits one descriptor per sysfs attribute write

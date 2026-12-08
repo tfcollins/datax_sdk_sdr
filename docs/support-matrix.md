@@ -38,7 +38,7 @@ issue "support matrix: drift/red". The design is
   `hw-test.yml`. <https://github.com/tfcollinsinc/libdatax>
 - **hopcap** — composite application on the ADRV9009-ZU11EG:
   Tick-timed Talise FHM hop with hardware-gated VRT49 capture over
-  QSFP. <https://tfcollins.github.io/hopcap/>
+  the dedicated SFP+ link. <https://tfcollins.github.io/hopcap/>
 
 ## By platform
 

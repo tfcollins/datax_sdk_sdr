@@ -189,7 +189,7 @@
   <text x="945" y="120" class="adi-section-label" text-anchor="middle">PS (ARM) + BOARD</text>
 
   <rect x="820" y="140" width="250" height="70" rx="8" class="box" fill="var(--adi-fill-hw)"/>
-  <text x="945" y="164" class="box-text" text-anchor="middle">QSFP+ cage</text>
+  <text x="945" y="164" class="box-text" text-anchor="middle">Dedicated SFP+ link</text>
   <text x="945" y="182" class="box-desc" text-anchor="middle">full-duplex — shares the RX 10G lane</text>
 
   <rect x="820" y="250" width="250" height="240" rx="8" class="box" fill="var(--adi-fill-drv)"/>
@@ -207,7 +207,7 @@
   <text x="945" y="572" class="box-desc" text-anchor="middle">PS GEM — iiod / SSH / telemetry</text>
   <line x1="945" y1="528" x2="945" y2="494" class="arrow-ctl" marker-end="url(#tx-c)"/>
 
-  <!-- QSFP -> 10G PHY data (frames in) -->
+  <!-- SFP -> 10G PHY data (frames in) -->
   <line x1="818" y1="180" x2="513" y2="176" class="arrow-data" marker-end="url(#tx-d)"/>
   <text x="664" y="168" class="arrow-label" text-anchor="middle">10GBASE-R — VRT frames in</text>
 

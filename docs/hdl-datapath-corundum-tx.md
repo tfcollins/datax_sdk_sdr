@@ -28,7 +28,7 @@ Walking the spine top to bottom — network in, RF out. Values are
 representative of the ZU11EG reference configuration
 ({doc}`requirements-test`).
 
-1. **10GBASE-R PHY ← QSFP+ cage.** Frames from the host enter on the
+1. **10GBASE-R PHY ← dedicated SFP+ interface.** Frames from the host enter on the
    same 10G lane the RX direction transmits on — the link is
    full-duplex; RX offload and TX fill share it, which is why the
    RX+TX ≈ 7.86 Gb/s budget in {doc}`streaming-model` is the number

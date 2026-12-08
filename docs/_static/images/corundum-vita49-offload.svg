@@ -88,7 +88,7 @@
   <line x1="430" y1="155" x2="458" y2="155" class="arrow-roadmap" marker-end="url(#cv-arrow)"/>
   <line x1="640" y1="155" x2="668" y2="155" class="arrow-roadmap" marker-end="url(#cv-arrow)"/>
   <line x1="850" y1="155" x2="878" y2="155" class="arrow" marker-end="url(#cv-arrow)"/>
-  <text x="864" y="143" class="arrow-label accent-text" text-anchor="middle">QSFP+</text>
+  <text x="864" y="143" class="arrow-label accent-text" text-anchor="middle">SFP+</text>
 
   <!-- MVP bypass path -->
   <line x1="340" y1="200" x2="340" y2="250" class="arrow" marker-end="url(#cv-arrow)"/>

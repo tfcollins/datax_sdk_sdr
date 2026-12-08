@@ -189,9 +189,9 @@ The bandwidth arithmetic that gates this phase:
   **7.86 Gb/s** — before Ethernet/IP/UDP/VRT headers, on one 10 G link.
   That is the *smaller* platform's native rate.
 - ZU11EG native (4 ch × 245.76 MSPS) is ≈ 31.5 Gb/s per direction — far
-  beyond a single 10 G port. Mitigations, in design order: channel/rate
-  subsets, sample-width packing (12/8-bit modes), and the QSFP+ cage's
-  4-lane / 25 G-per-lane headroom (a Corundum-side project of its own).
+  beyond its dedicated single 10G SFP+ link. Mitigations, in design order:
+  channel/rate subsets and sample-width packing (12/8-bit modes). A higher-rate
+  transport requires a separately documented board/interface path.
 - Z7035 GTX lanes top out lower; the shipped path is vrt49's 1G SFP
   design, which at 61.44 MSPS forwards one frame in three (about
   0.68 Gb/s on the wire), with no 10G — its offload story is bounded

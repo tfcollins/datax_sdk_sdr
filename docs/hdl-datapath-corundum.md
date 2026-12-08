@@ -3,7 +3,7 @@
 The block-level view of the offload design: how samples move entirely
 inside the PL from the JESD204B links to the network cage, and how the
 ARM complex controls every stage without ever touching sample data.
-Lead platform is the ADRV9009-ZU11EG (JESD204B + QSFP+); on the
+Lead platform is the ADRV9009-ZU11EG (JESD204B + dedicated SFP+); on the
 ADRV9361-Z7035 the same structure applies with the LVDS interface in
 place of JESD and an SFP+ cage behind the new GTX wrapper
 ({doc}`platform-adrv9361-z7035`).
@@ -59,9 +59,8 @@ stated as such — measured numbers replace them per
    application-section streaming interface into dedicated TX queues,
    arbitrated by Corundum's transmit scheduler ahead of (lower-priority)
    host-originated traffic, then out through the MAC/PCS.
-7. **10GBASE-R PHY → QSFP+ cage.** One 10G lane today; the cage's
-   remaining lanes are the headroom path discussed in
-   {doc}`streaming-model`.
+7. **10GBASE-R PHY → dedicated SFP+ interface.** One full-duplex 10G link;
+   higher-rate operation needs a separately documented board/interface path.
 
 ### Frame format
 
@@ -98,7 +97,7 @@ Notes on the split:
   then fires gates, `sync_ext`, and FHM hop edges in fabric at exact
   device times. The ARM is out of the timing-critical loop by design.
 - **Two Ethernet planes.** Management sessions (iiod, SSH, telemetry)
-  ride the PS GigE (GEM). The QSFP+ fabric port carries sample frames —
+  ride the PS GigE (GEM). The SFP+ fabric port carries sample frames —
   and may *also* carry control as a convenience (remote iiod over
   `mqnic`), but control never depends on it.
 
@@ -153,6 +152,6 @@ crossings (standard AXI-Lite clock converters).
 | JESD PHY / link / transport / cpack | Upstream reference design |
 | `data_offload` + `axi_dmac` (MVP path) | Upstream reference design |
 | Tick scheduler + timestamp tag | Integration artifacts — validate at P3 ({doc}`platform-adrv9009-zu11eg`) |
-| Corundum core + 10G PHY + QSFP wiring | Upstream `CORUNDUM=1` variant |
+| Corundum core + 10G PHY + SFP+ wiring | Upstream `CORUNDUM=1` variant |
 | VITA-49 packetizer + app-section plumbing | **New HDL — P6** ({doc}`roadmap`) |
 | Z7035 equivalent (LVDS spine + SFP wrapper) | **New HDL — P4/P5**, highest-risk ({doc}`platform-adrv9361-z7035`) |

@@ -1,7 +1,7 @@
 # Platform: ADRV9009-ZU11EG
 
 ZU11EG SOM + dual ADRV9009 on the ADRV2CRR-FMC carrier. The full-featured
-reference target: JESD204B, HMC7044 clocking, QSFP+, and the board on
+reference target: JESD204B, HMC7044 clocking, dedicated SFP+, and the board on
 which the whole stack is proven: Tick, vrt49's Corundum 10G VITA 49.2
 path, and the hopcap application.
 
@@ -10,8 +10,8 @@ path, and the hopcap application.
 - **SoC**: Xilinx Zynq UltraScale+ XCZU11EG.
 - **RF**: 2× ADRV9009 — 4R4T total, up to 245.76 MSPS, JESD204B, behind
   an HMC7044 for MCS-capable clock/SYSREF distribution.
-- **Carrier**: ADRV2CRR-FMC — QSFP+ cage, the substrate for the Corundum
-  NIC variant.
+- **Carrier**: ADRV2CRR-FMC — dedicated SFP+ interface, the substrate for the
+  Corundum NIC variant.
 - **Timed-tune mechanism**: Talise FHM, hop-triggered by an ARM GPIO
   ({doc}`timing-synchronization`).
 
@@ -56,8 +56,8 @@ path, and the hopcap application.
   [FHM hop](https://tfcollins.github.io/tick/adrv9009-fhm-hop.html).
 - **vrt49 Corundum 10G path**: the `adrv9009zu11eg_vrt49_corundum`
   reference design places the VITA 49.2 framer between `util_cpack2`
-  and `axi_dmac`, streams IF Data over UDP on the 10G SFP+ port (QSFP
-  lane 0 supported for bring-up), and pairs with `iiod-vrt49` on the
+  and `axi_dmac`, streams IF Data over UDP on the dedicated 10G SFP+ port,
+  and pairs with `iiod-vrt49` on the
   target and the `vrt49://` libiio backend on the host. The software
   path runs nightly over labgrid; the Corundum image passed its 9/9
   qualification on `tron`. Evidence:
@@ -73,7 +73,7 @@ path, and the hopcap application.
 - **hopcap, end to end**: Tick fires the FHM GPIO; `vrt49_fhm_hop_ctrl`
   closes sample admission, waits a settle delay, emits a hardware
   Context packet carrying the hop frequency and epoch, then opens a
-  capture window; data leaves over QSFP lane 0 and the host writes
+  capture window; data leaves over the dedicated SFP+ link and the host writes
   SigMF with sample-exact VRT timestamps. Runs nightly. Evidence:
   [first tron run](https://tfcollins.github.io/hopcap/reports/2026-10-23-tron-first-run.html),
   [VRT timestamps](https://tfcollins.github.io/hopcap/reports/2026-10-25-tron-vrt-timestamps.html).

@@ -12,7 +12,7 @@ graph TD
     R2 --> SC
     LG[labgrid exporter —<br/>power, console, boot] --> R1
     LG --> R2
-    R2 --- NET[dual-port 10 G host NIC,<br/>QSFP+ DAC breakout]
+    R2 --- NET[10 G host NIC,<br/>SFP+ DAC]
     R1 --- LB[RF loopback per rig —<br/>TX→RX, 30 dB pads]
     R2 --- LB
 ```
@@ -33,8 +33,8 @@ graph TD
 - **REQ-HW-005** — Boot/console/power control per board (SD mux or
   network boot, UART, switched PDU) — the labgrid exporter contract
   (REQ-TEST-020).
-- **REQ-HW-006** — ZU11EG network rig: dual-port 10 G host NIC, QSFP+
-  → SFP+ DAC breakout, jumbo-frame capable switch or point-to-point.
+- **REQ-HW-006** — ZU11EG network rig: 10 G host NIC, SFP+ DAC or optical
+  link, jumbo-frame capable switch or point-to-point.
 - **REQ-HW-007** — Z7035 offload rig (P5 only): SFP+ cage on the FMC
   carrier path + 10 G host port. Deferred until the P5 gate opens.
 
