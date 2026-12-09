@@ -30,10 +30,11 @@ and the [living plan](plan/plan.yaml)):
 - On the ZU11EG, libdatax timed control (P3a) and timed streams (P3b:
   `start_at`, TX stream gating, RX block timestamps) are validated in CI;
   P3b exited on 2026-12-01.
-- On the Z7035 (P4), libdatax's FastLock timed-tune hardware tests passed on
-  the `lablp` bench on 2026-12-07. That is not CI evidence yet: the CI leg
-  that boots the Tick image is still being added. libdatax timed control has
-  not run on the ZC706.
+- On the Z7035 (P4), libdatax timed control (FastLock timed tunes, the
+  scheduler and Tick device time) is validated in CI by the `lablp-adrv9361`
+  leg of libdatax's `hw-test.yml` (run 47901867642, 2026-12-07). Timed
+  streams on the Z7035 (the VRT path, #13) are still open. libdatax timed
+  control has not run on the ZC706.
 - Below the SDK, Tick timed GPIO is validated on all three boards. The ZU11EG
   (`tron`) and the Z7035 (`lablp`) both have VITA 49.2 framing in the FPGA
   with Tick-timed hopping and gated capture (hopcap CI), and both have libiio
