@@ -127,6 +127,19 @@ vrt49's [Tick hop tutorial](https://github.com/tfcollins/vrt49/blob/main/doc/sou
    board, so it appears only a few seconds after power-on. labgrid-plugins
    `ec8bf30` and later reconnect a console that drops then; libdatax pins it.
    An older pin fails the first boot with "Broken pipe".
+7. **Known quirk: JTAG boot needs labgrid-plugins `ea0962d` or later.** Since
+   lablp's microSD was reseated on 2026-12-06, the board boots the card on
+   power-up. A JTAG bootstrap through `BootFPGASoCTFTP` with an older pin then
+   fails before Linux. `ps7_init` stops at `0xF8007080` with
+   `MMU section translation fault`, as in vrt49
+   [run 48274364475](https://github.com/tfcollins/vrt49/actions/runs/48274364475)
+   with `ec8bf30`. labgrid-plugins #212 (`ea0962d`) halts the core and forces
+   physical memory accesses before `ps7_init`. With it, the vrt49 `adrv9361z7035`
+   leg passed
+   ([run 48494157563](https://github.com/tfcollins/vrt49/actions/runs/48494157563)).
+   libdatax, hopcap #26 and vrt49 `hw-test.yml` pin `ea0962d`. The same bump
+   for vrt49's `hdl-adrv9361-sfp.yml` and Tick's lock is tracked in vrt49 #123
+   and tick #60.
 
 ### Runbook: Tick and hopcap (bitstream loaded at runtime)
 
