@@ -173,3 +173,24 @@ def test_per_feature_platform_key_applies_to_that_board_only():
     zu11eg = next(r for r in rows if "ZU11EG" in r)
     assert "-f place=leg2" in z7035
     assert "leg2" not in zu11eg
+
+
+@pytest.mark.parametrize(
+    "platform,caller,dispatch",
+    [
+        ("adrv9009-zu11eg", "hdl-corundum-iiod-udp.yml",
+         "gh workflow run hdl-corundum.yml -R tfcollins/vrt49 -f iiod-udp-enable=true"),
+        ("adrv9361-z7035", "hdl-adrv9361-sfp-iiod-udp.yml",
+         "gh workflow run hdl-adrv9361-sfp.yml -R tfcollins/vrt49 -f iiod-udp-enable=true"),
+    ],
+)
+def test_vrt49_udp_caller_workflows_reproduce_through_the_base_dispatch(platform, caller, dispatch):
+    """vrt49's daqiri-udp-pl rows name the caller workflow whose push runs build the UDP
+    image (vrt49#130). Callers have no workflow_dispatch trigger, so re-running the row by
+    hand dispatches the base workflow with iiod-udp-enable=true."""
+    m = _merge(_manifest("vrt49", platform, "daqiri-udp-pl", workflow=caller))
+    out = render_reproduce(m, vocab.load(), vocab.reproduce(), {"tfcollins/vrt49"})
+    (row,) = [line for line in out.splitlines()[2:] if "daqiri receive" in line]
+    assert f"`{caller}`" in row
+    assert f"`{dispatch}`" in row
+    assert NO_REPRODUCE not in row
