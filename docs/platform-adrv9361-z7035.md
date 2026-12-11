@@ -137,9 +137,13 @@ vrt49's [Tick hop tutorial](https://github.com/tfcollins/vrt49/blob/main/doc/sou
    physical memory accesses before `ps7_init`. With it, the vrt49 `adrv9361z7035`
    leg passed
    ([run 48494157563](https://github.com/tfcollins/vrt49/actions/runs/48494157563)).
-   libdatax, hopcap #26 and vrt49 `hw-test.yml` pin `ea0962d`. The same bump
-   for vrt49's `hdl-adrv9361-sfp.yml` and Tick's lock is tracked in vrt49 #123
-   and tick #60.
+   libdatax, hopcap #26, vrt49 `hw-test.yml`, vrt49 `hdl-adrv9361-sfp.yml`
+   (vrt49 #126) and Tick's `labgrid-plugins.lock` (tick #61) all pin `ea0962d`.
+   Both lablp legs of `hdl-adrv9361-sfp.yml` passed on vrt49 `ff19882`
+   ([run 48820108110](https://github.com/tfcollins/vrt49/actions/runs/48820108110),
+   [run 48820108177](https://github.com/tfcollins/vrt49/actions/runs/48820108177)),
+   and Tick's Z7035 repeat HIL passed on `d9415e7`
+   ([run 48797830768](https://github.com/tfcollins/tick/actions/runs/48797830768)).
 
 ### Runbook: Tick and hopcap (bitstream loaded at runtime)
 
