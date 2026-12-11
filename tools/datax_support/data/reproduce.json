@@ -30,6 +30,11 @@
         "daqiri-udp-pl": "gh workflow run hdl-corundum.yml -R tfcollins/vrt49 -f iiod-udp-enable=true"
       }
     },
+    "vrt49/hdl-corundum-iiod-udp.yml": {
+      "repository": "tfcollins/vrt49",
+      "command": "gh workflow run hdl-corundum.yml -R tfcollins/vrt49 -f iiod-udp-enable=true",
+      "needs": "the lab's Vivado runner and place tron; the caller runs on push only, so this dispatches the workflow it calls with the UDP image selected"
+    },
     "vrt49/hdl-adrv9361-sfp.yml": {
       "repository": "tfcollins/vrt49",
       "command": "gh workflow run hdl-adrv9361-sfp.yml -R tfcollins/vrt49",
@@ -37,6 +42,11 @@
         "daqiri-udp-pl": "gh workflow run hdl-adrv9361-sfp.yml -R tfcollins/vrt49 -f iiod-udp-enable=true"
       },
       "needs": "the lab's Vivado runner and place lablp"
+    },
+    "vrt49/hdl-adrv9361-sfp-iiod-udp.yml": {
+      "repository": "tfcollins/vrt49",
+      "command": "gh workflow run hdl-adrv9361-sfp.yml -R tfcollins/vrt49 -f iiod-udp-enable=true",
+      "needs": "the lab's Vivado runner and place lablp; the caller runs on push only, so this dispatches the workflow it calls with the UDP image selected"
     },
     "vrt49/hdl-vivado.yml": {
       "repository": "tfcollins/vrt49",
