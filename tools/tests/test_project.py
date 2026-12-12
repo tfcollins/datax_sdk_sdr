@@ -155,7 +155,7 @@ def test_plan_change_moves_the_board(plan):
 
 def test_foreign_items_and_fields_are_left_alone(plan):
     other = {"id": "PVTI_x", "title": "Seeded backlog item", "codebase": "tick",
-             "content": {"type": "Issue", "number": 1, "repository": "tfcollins/tick", "url": "u"}}
+             "content": {"type": "Issue", "number": 1, "repository": "tfcollinsinc/tick", "url": "u"}}
     hand = {"id": "PVTI_y", "title": "[X1] my own note",
             "content": {"type": "DraftIssue", "id": "DI_y", "title": "[X1] my own note", "body": "mine"}}
     fake = FakeGh([other, hand])

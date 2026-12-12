@@ -143,7 +143,7 @@ vrt49's [Tick hop tutorial](https://github.com/tfcollins/vrt49/blob/main/doc/sou
    ([run 48820108110](https://github.com/tfcollins/vrt49/actions/runs/48820108110),
    [run 48820108177](https://github.com/tfcollins/vrt49/actions/runs/48820108177)),
    and Tick's Z7035 repeat HIL passed on `d9415e7`
-   ([run 48797830768](https://github.com/tfcollins/tick/actions/runs/48797830768)).
+   ([run 48797830768](https://github.com/tfcollinsinc/tick/actions/runs/48797830768)).
 
 ### Runbook: Tick and hopcap (bitstream loaded at runtime)
 
@@ -194,7 +194,7 @@ The commands are also on {doc}`platform-parity`.
 
 ```sh
 gh workflow run hw-test-adrv9361.yml -R tfcollins/hopcap           # inputs: boots (default 3), plan
-gh workflow run lablp-repeat-hil.yml -R tfcollins/tick             # collaborators only
+gh workflow run lablp-repeat-hil.yml -R tfcollinsinc/tick             # collaborators only
 gh workflow run hw-test.yml -R tfcollinsinc/libdatax -f place=lablp   # owner dispatch on main
 ```
 

@@ -3,13 +3,14 @@
   "note": "Pinned sources of the support manifests rendered into docs/_generated/. Bump a revision and re-run `datax-support render --sources sources.json --out docs/_generated` in the same commit. `private` sources are fetched with SUPPORT_READ_TOKEN.",
   "sources": {
     "tick": {
-      "repository": "tfcollins/tick",
+      "repository": "tfcollinsinc/tick",
       "branch": "main",
       "revision": "2d9dd0b5c11da8f29e7d7b86f0234e1345f90233",
       "path": "support.json",
       "private": true,
       "evidence_url_prefixes": {
-        "https://tfcollins.github.io/tick/": "https://tfcollinsinc.github.io/tick-docs/"
+        "https://tfcollins.github.io/tick/": "https://tfcollinsinc.github.io/tick-docs/",
+        "https://github.com/tfcollins/tick/": "https://github.com/tfcollinsinc/tick/"
       },
       "why": "main after #55 and #56 (ADRV9009-ZC706 timed GPIO at a 50 MHz timebase, validated by zc706-repeat-hil.yml)"
     },

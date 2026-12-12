@@ -101,7 +101,7 @@ def test_capability_fragment_best_status_across_repos():
 
 
 def test_render_marks_private_repo_evidence():
-    priv = {"tfcollins/vrt49", "tfcollins/tick"}
+    priv = {"tfcollins/vrt49", "tfcollinsinc/tick"}
     out = render_fragments({"vrt49": VRT49, "tick": TICK}, vocab.load(), private_repositories=priv)
     assert "(private repository)" in out["support-vrt49.md"]
     # tick's evidence is on its public Pages site: no mark even though the repo is private

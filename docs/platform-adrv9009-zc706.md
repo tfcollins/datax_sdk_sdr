@@ -74,7 +74,7 @@ table, is in libdatax
 ## Reproduce Tick's timed GPIO
 
 ```sh
-gh workflow run zc706-repeat-hil.yml -R tfcollins/tick   # collaborators only
+gh workflow run zc706-repeat-hil.yml -R tfcollinsinc/tick   # collaborators only
 ```
 
 The workflow takes no inputs. It builds `projects/adrv9009/zc706` with Tick on the
