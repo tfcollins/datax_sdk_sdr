@@ -13,10 +13,10 @@
     "vrt49": {
       "repository": "tfcollins/vrt49",
       "branch": "main",
-      "revision": "dcfe6ee8ad6225c40447b782dd88a22972d21349",
+      "revision": "5fa0b202a2d9b89765712bfa1e1fe584559eed74",
       "path": "support.json",
       "private": true,
-      "why": "main after #113 and #114 (daqiri-udp-pl validated on ADRV9009-ZU11EG and ADRV9361-Z7035); clears the #57 drift"
+      "why": "main after vrt49#130: the daqiri-udp-pl rows name the caller workflows (hdl-corundum-iiod-udp.yml, hdl-adrv9361-sfp-iiod-udp.yml) whose push runs build the UDP sample-mode image; status unchanged"
     },
     "libiio": {
       "repository": "tfcollins/libiio",
