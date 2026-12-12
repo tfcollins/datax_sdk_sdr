@@ -49,7 +49,7 @@ jitter makes unreliable below the millisecond range.
 
 ## Tick: the missing primitive
 
-[Tick](https://tfcollins.github.io/tick/) moves that primitive into FPGA
+[Tick](https://tfcollinsinc.github.io/tick-docs/) moves that primitive into FPGA
 fabric. Its `axi_timed_command_scheduler` IP adds to a stock ADI HDL design:
 
 - a **64-bit device-time counter** (100 MHz baseline tick rate), disciplined

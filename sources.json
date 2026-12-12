@@ -8,6 +8,9 @@
       "revision": "2d9dd0b5c11da8f29e7d7b86f0234e1345f90233",
       "path": "support.json",
       "private": true,
+      "evidence_url_prefixes": {
+        "https://tfcollins.github.io/tick/": "https://tfcollinsinc.github.io/tick-docs/"
+      },
       "why": "main after #55 and #56 (ADRV9009-ZC706 timed GPIO at a 50 MHz timebase, validated by zc706-repeat-hil.yml)"
     },
     "vrt49": {

@@ -57,7 +57,7 @@ that costs.
   `lablp-repeat-hil.yml` loads the bitstream at runtime on the stock Kuiper
   card on place `lablp`, checks finite repeats and reads back `CTRL_IN[3:1]`
   (8 of 8 codes executed, zero skew). See Tick's
-  [ADRV9361-Z7035 page](https://tfcollins.github.io/tick/adrv9361z7035-tick.html).
+  [ADRV9361-Z7035 page](https://tfcollinsinc.github.io/tick-docs/adrv9361z7035-tick.html).
 - **Tick-timed FastLock hop, hop-gated VRT capture, VRT timestamps
   (validated 2026-11-26 and 2026-11-30).** hopcap's `adrv9361` profile hops RX
   and TX together through the AD9361 FastLock pin select, with the same
@@ -169,7 +169,7 @@ no JESD link, so a runtime load is safe on this board (unlike the ZU11EG).
    `scripts/lablp_tick_runtime_load.sh`, then runs the finite-repeat test and
    the `CTRL_IN[3:1]` readback (`scripts/lablp_ctrl_in_check.py`). Steps and
    pin mapping:
-   [Tick on the ADRV9361-Z7035](https://tfcollins.github.io/tick/adrv9361z7035-tick.html).
+   [Tick on the ADRV9361-Z7035](https://tfcollinsinc.github.io/tick-docs/adrv9361z7035-tick.html).
 3. **hopcap** (`hw-test-adrv9361.yml`, three cold boots by default). It sets
    AD9517 OUT4 to 125 MHz, loads the PL, applies the overlay, loads the Tick
    and vrt49 modules, and restarts `iiod`. It then runs the FastLock plan and

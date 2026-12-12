@@ -36,7 +36,19 @@ def fetch_manifest(source: dict, token: str | None, branch_tips: bool = False) -
             )
         headers["Authorization"] = f"Bearer {token}"
     with urlopen(Request(url, headers=headers), timeout=TIMEOUT) as resp:
-        return json.load(resp)
+        manifest = json.load(resp)
+    # Historical pins can reference a docs site that moved independently of
+    # the source repo. Rewrite evidence only; keep the pinned data unchanged.
+    rewrites = source.get("evidence_url_prefixes", {})
+    if rewrites:
+        for platform in manifest["platforms"].values():
+            for row in platform["features"].values():
+                evidence = row.get("evidence", "")
+                for old, new in rewrites.items():
+                    if evidence.startswith(old):
+                        row["evidence"] = new + evidence[len(old):]
+                        break
+    return manifest
 
 
 def manifests_from_sources(

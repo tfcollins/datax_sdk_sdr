@@ -20,7 +20,7 @@ issue "support matrix: drift/red". The design is
 ## Projects
 
 - **tick** — FPGA-resident timed-command scheduler: Python wire model,
-  RTL, IIO kernel driver, UAPI. <https://tfcollins.github.io/tick/>
+  RTL, IIO kernel driver, UAPI. <https://tfcollinsinc.github.io/tick-docs/>
 - **vrt49** — VITA 49.2 stack: C library, libiio host backend,
   `iiod-vrt49` daemon, framer/deframer HDL, kernel buffer driver,
   reference designs. <https://github.com/tfcollins/vrt49> (private;

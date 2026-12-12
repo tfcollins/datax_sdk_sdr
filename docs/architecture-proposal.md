@@ -26,7 +26,7 @@ maintained infrastructure.
 Upstream projects this proposal builds on:
 
 - Tick scheduler and its architecture proposal:
-  <https://tfcollins.github.io/tick/architecture-proposal.html>
+  <https://tfcollinsinc.github.io/tick-docs/architecture-proposal.html>
 - ADI HDL reference designs:
   <https://analogdevicesinc.github.io/hdl/>
 - libiio API: <https://analogdevicesinc.github.io/libiio/>

@@ -53,7 +53,7 @@
       "FHM_HOP": {
         "kind": "deferred",
         "reason": "the Talise FHM trigger still has to be routed from Tick to an ADRV9009 GPIO on FMC and RF-validated (Tick's ZC706 page lists the steps)",
-        "tracking": "https://tfcollins.github.io/tick/adrv9009-zc706-hop.html"
+        "tracking": "https://tfcollinsinc.github.io/tick-docs/adrv9009-zc706-hop.html"
       },
       "MCS": {
         "kind": "not-applicable",

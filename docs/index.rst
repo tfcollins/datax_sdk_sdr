@@ -88,7 +88,7 @@ Supported targets
      - Validated (Tick)
      - Not an SDK target (no libdatax device family)
      - Tick's primary validated base (58/58 hardware suite, see Tick's
-       `mini2 runbook <https://tfcollins.github.io/tick/mini2-hardware-runbook.html>`__);
+       `mini2 runbook <https://tfcollinsinc.github.io/tick-docs/mini2-hardware-runbook.html>`__);
        vrt49 reference design. Opening it through libdatax fails with
        ``ENOTSUP``. Listed because the SDK's Tier 1 contract tests inherit
        from it.

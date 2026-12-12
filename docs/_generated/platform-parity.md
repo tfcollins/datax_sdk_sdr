@@ -17,7 +17,7 @@
 4. ADRV9361-Z7035, `TX_ARM`: timed streaming on this board is the VRT framer path (#13); the libdatax leg on a Tick+VRT image that claims TX_ARM is open (<https://github.com/tfcollins/datax_sdk_sdr/issues/13>)
 5. ADRV9009 / ZC706, `STREAM_GATE`: no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page) (<https://tfcollins.github.io/datax_sdk_sdr/platform-adrv9009-zc706.html>)
 6. ADRV9009 / ZC706, `TIMESTAMPS`: no vrt49 or hopcap design targets this board; the ZC706 is a streaming board for the SDK (platform page) (<https://tfcollins.github.io/datax_sdk_sdr/platform-adrv9009-zc706.html>)
-7. ADRV9009 / ZC706, `FHM_HOP`: the Talise FHM trigger still has to be routed from Tick to an ADRV9009 GPIO on FMC and RF-validated (Tick's ZC706 page lists the steps) (<https://tfcollins.github.io/tick/adrv9009-zc706-hop.html>)
+7. ADRV9009 / ZC706, `FHM_HOP`: the Talise FHM trigger still has to be routed from Tick to an ADRV9009 GPIO on FMC and RF-validated (Tick's ZC706 page lists the steps) (<https://tfcollinsinc.github.io/tick-docs/adrv9009-zc706-hop.html>)
 8. ADRV9361-Z7035, `FHM_HOP`: the AD9361 hops through FastLock profile pin select, not Talise FHM; P4 allows a different hop mechanism
 9. ADRV9009 / ZC706, `MCS`: one ADRV9009: there is no second transceiver to synchronize
 10. ADRV9361-Z7035, `MCS`: one AD9361: there is no second transceiver to synchronize

@@ -52,8 +52,8 @@ path, and the hopcap application.
   and the dual-Talise JESD stack healthy alongside it; timed Talise FHM
   hop validated closed-loop — 5/5 edges, 0-tick skew, exact PLL
   readback — via the internal `TAL_GPIO_0` route. Evidence:
-  [ZU11EG bring-up](https://tfcollins.github.io/tick/adrv9009-zu11eg-bringup.html),
-  [FHM hop](https://tfcollins.github.io/tick/adrv9009-fhm-hop.html).
+  [ZU11EG bring-up](https://tfcollinsinc.github.io/tick-docs/adrv9009-zu11eg-bringup.html),
+  [FHM hop](https://tfcollinsinc.github.io/tick-docs/adrv9009-fhm-hop.html).
 - **vrt49 Corundum 10G path**: the `adrv9009zu11eg_vrt49_corundum`
   reference design places the VITA 49.2 framer between `util_cpack2`
   and `axi_dmac`, streams IF Data over UDP on the dedicated 10G SFP+ port,
