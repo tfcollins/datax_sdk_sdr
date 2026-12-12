@@ -57,6 +57,25 @@ def test_public_source_sends_no_token(fake_urlopen):
     assert "Authorization" not in fake_urlopen.headers
 
 
+@pytest.mark.parametrize("branch_tips", [False, True])
+def test_relocated_evidence_preserves_suffix_and_unrelated_fields(monkeypatch, branch_tips):
+    old = "https://old.example/tick/"
+    new = "https://new.example/tick-docs/"
+    manifest = {**BODY, "platforms": {"platform": {"features": {
+        "relocated": {"evidence": old + "ref.html?q=1#example", "note": old},
+        "unrelated": {"evidence": "https://old.example/tick-other/ref.html"},
+        "absent": {"status": "planned"},
+    }}}}
+    monkeypatch.setattr("datax_support.fetch.urlopen", lambda *a, **kw: io.StringIO(json.dumps(manifest)))
+    source = {**SRC_PRIVATE, "evidence_url_prefixes": {old: new}}
+    features = fetch_manifest(source, token="t", branch_tips=branch_tips)["platforms"]["platform"]["features"]
+    assert features == {
+        "relocated": {"evidence": new + "ref.html?q=1#example", "note": old},
+        "unrelated": {"evidence": "https://old.example/tick-other/ref.html"},
+        "absent": {"status": "planned"},
+    }
+
+
 def test_render_fails_without_token_for_private_source(tmp_path, monkeypatch, capsys):
     sources = tmp_path / "sources.json"
     sources.write_text(json.dumps({"schema": 1, "sources": {"tick": SRC_PRIVATE}}))

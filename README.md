@@ -6,7 +6,7 @@ DataX SDR SDK provides a simplified API for timed SDR control and streaming
 above the existing ADI IIO drivers and HDL reference designs. It combines:
 
 - **libiio** as the transport and control substrate,
-- **[Tick](https://tfcollins.github.io/tick/)** — an FPGA-resident timed-command
+- **[Tick](https://tfcollinsinc.github.io/tick-docs/)** — an FPGA-resident timed-command
   scheduler — for hard-timed control (timed tuning, gated streaming, TDD,
   multi-device alignment),
 - **[Corundum](https://github.com/corundum/corundum)** FPGA NIC designs for the
@@ -52,7 +52,7 @@ the projects that produce them.
 | Project | Owns |
 |---|---|
 | [libdatax](https://github.com/tfcollinsinc/libdatax) | SDK implementation: C library and Python bindings. |
-| [Tick](https://tfcollins.github.io/tick/) | FPGA timed-command scheduler and its software interfaces. |
+| [Tick](https://tfcollinsinc.github.io/tick-docs/) | FPGA timed-command scheduler and its software interfaces. |
 | [vrt49](https://github.com/tfcollins/vrt49) (private) | VITA 49.2 streaming stack, including host software and FPGA data-path components. |
 | [libiio DAQIRI fork](https://github.com/tfcollins/libiio/tree/feature/daqiri-udp) | DAQIRI UDP transport integration. |
 | [hopcap](https://tfcollins.github.io/hopcap/) | Composed ZU11EG example: Tick-timed tuning and VRT49 capture, with its own hardware evidence. |

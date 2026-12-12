@@ -36,7 +36,7 @@ validated on it separately. Labgrid place: `nemo`.
   repeats on exact ticks, so timed GPIO is *validated* here. The runtime load
   resets the ADRV9009 JESD link, so the workflow tests the scheduler only. The
   Talise FHM hop on this board is still *planned* in tick. See Tick's
-  [ADRV9009 on ZC706](https://tfcollins.github.io/tick/adrv9009-zc706-hop.html)
+  [ADRV9009 on ZC706](https://tfcollinsinc.github.io/tick-docs/adrv9009-zc706-hop.html)
   page.
 - libdatax's timed control (P3a) has not run here. The stock PL has no Tick,
   and no SDK image with Tick exists for this board.
