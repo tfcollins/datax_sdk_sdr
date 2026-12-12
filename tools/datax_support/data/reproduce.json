@@ -3,23 +3,23 @@
   "note": "How to re-run the workflow behind each validated support row. Keys are '<project>/<workflow>' as the manifests name them; 'per_platform' overrides 'command' for one board; 'per_feature' overrides both for one feature (a workflow input that selects a build variant), or for one board's feature when keyed '<platform>/<feature>'. 'needs' says what the command needs beyond repository access. Commands only: no hosts, addresses or credentials. A validated row with no entry renders as NO-REPRODUCE and fails tools/tests/test_parity.py.",
   "workflows": {
     "tick/hardware.yml": {
-      "repository": "tfcollins/tick",
-      "command": "gh workflow run hardware.yml -R tfcollins/tick",
+      "repository": "tfcollinsinc/tick",
+      "command": "gh workflow run hardware.yml -R tfcollinsinc/tick",
       "needs": "the lab's self-hosted runner and the AD9081/ZCU102 place"
     },
     "tick/tron-repeat-hil.yml": {
-      "repository": "tfcollins/tick",
-      "command": "gh workflow run tron-repeat-hil.yml -R tfcollins/tick",
+      "repository": "tfcollinsinc/tick",
+      "command": "gh workflow run tron-repeat-hil.yml -R tfcollinsinc/tick",
       "needs": "the lab's self-hosted runner and place tron"
     },
     "tick/lablp-repeat-hil.yml": {
-      "repository": "tfcollins/tick",
-      "command": "gh workflow run lablp-repeat-hil.yml -R tfcollins/tick",
+      "repository": "tfcollinsinc/tick",
+      "command": "gh workflow run lablp-repeat-hil.yml -R tfcollinsinc/tick",
       "needs": "the lab's self-hosted runner and place lablp"
     },
     "tick/zc706-repeat-hil.yml": {
-      "repository": "tfcollins/tick",
-      "command": "gh workflow run zc706-repeat-hil.yml -R tfcollins/tick",
+      "repository": "tfcollinsinc/tick",
+      "command": "gh workflow run zc706-repeat-hil.yml -R tfcollinsinc/tick",
       "needs": "the lab's self-hosted runner and place nemo"
     },
     "vrt49/hdl-corundum.yml": {

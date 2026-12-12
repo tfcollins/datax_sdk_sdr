@@ -7,7 +7,7 @@ from datax_support import cli
 from datax_support.fetch import fetch_manifest, manifests_from_sources
 
 SRC_PRIVATE = {
-    "repository": "tfcollins/tick",
+    "repository": "tfcollinsinc/tick",
     "branch": "main",
     "revision": "abc123",
     "path": "support.json",
@@ -43,13 +43,13 @@ def fake_urlopen(monkeypatch):
 
 def test_fetch_uses_pinned_revision_and_bearer_token(fake_urlopen):
     fetch_manifest(SRC_PRIVATE, token="t")
-    assert fake_urlopen.url.endswith("/tfcollins/tick/abc123/support.json")
+    assert fake_urlopen.url.endswith("/tfcollinsinc/tick/abc123/support.json")
     assert fake_urlopen.headers["Authorization"] == "Bearer t"
 
 
 def test_branch_tips_uses_branch_not_revision(fake_urlopen):
     fetch_manifest(SRC_PRIVATE, token="t", branch_tips=True)
-    assert "/tfcollins/tick/main/" in fake_urlopen.url
+    assert "/tfcollinsinc/tick/main/" in fake_urlopen.url
 
 
 def test_public_source_sends_no_token(fake_urlopen):

@@ -146,7 +146,7 @@ edge when the hardware sees one within 2 s, and the source becomes
 - `DATAX_EVT_PPS_LOCK_CHANGE` fires, naming the fallback.
 
 The software offset is applied wherever device time crosses the API.
-Losing PPS after alignment gives `PPS_HOLDOVER` where the hardware reports a live PPS (the current Tick latches "PPS seen" until reset, so it cannot, tfcollins/tick#39). A PPS that appears later
+Losing PPS after alignment gives `PPS_HOLDOVER` where the hardware reports a live PPS (the current Tick latches "PPS seen" until reset, so it cannot, tfcollinsinc/tick#39). A PPS that appears later
 never makes time jump; its event only says that a hard alignment is now
 possible. One exception comes from the hardware. If a hard alignment timed out while the
 scheduler still reported a PPS, the scheduler stays armed. A late edge then makes device time
@@ -490,7 +490,7 @@ struct datax_completion {
   `datax_sched_report()` produce a completion; `queue_tune` marks its hop
   edge itself. The scheduler hardware holds a reported command while its
   single completion slot is unacknowledged, then records it as on time
-  (tfcollins/tick#38). So `commit()` refuses, with `-EINVAL`, reported
+  (tfcollinsinc/tick#38). So `commit()` refuses, with `-EINVAL`, reported
   commands closer together than `DATAX_LIMIT_REPORT_SPACING_US`, a value
   measured when the scheduler is created. A completion drained later than
   the next reported command's time marks that command `LATE`, with detail

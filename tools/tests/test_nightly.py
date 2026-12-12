@@ -44,7 +44,7 @@ from pathlib import Path
 
 from datax_support import nightly as mod
 
-PRIV = {"repository": "tfcollins/tick", "branch": "main", "revision": "a", "path": "support.json", "private": True}
+PRIV = {"repository": "tfcollinsinc/tick", "branch": "main", "revision": "a", "path": "support.json", "private": True}
 PUB = {"repository": "tfcollins/hopcap", "branch": "main", "revision": "b", "path": "support.json", "private": False}
 TICK = {"schema": 1, "project": "tick", "platforms": {"pluto": {"features": {"fastlock-hop": {
     "status": "validated", "tier": 2, "workflow": "hardware.yml",
@@ -69,7 +69,7 @@ def test_dead_link_check_covers_public_urls_of_private_sources(tmp_path, monkeyp
 
 def test_private_github_urls_are_not_link_checked(tmp_path, monkeypatch):
     priv_tick = json.loads(json.dumps(TICK))
-    priv_tick["platforms"]["pluto"]["features"]["fastlock-hop"]["evidence"] = "https://github.com/tfcollins/tick/blob/main/README.md"
+    priv_tick["platforms"]["pluto"]["features"]["fastlock-hop"]["evidence"] = "https://github.com/tfcollinsinc/tick/blob/main/README.md"
     checked = []
     monkeypatch.setattr(mod, "fetch_manifest", lambda src, token, branch_tips=False: priv_tick)
     monkeypatch.setattr(mod, "workflow_runs", lambda src, wf, token: [run("success", 0)])
@@ -80,7 +80,7 @@ def test_private_github_urls_are_not_link_checked(tmp_path, monkeypatch):
 
 def test_nightly_reports_fetch_failure_and_continues(tmp_path, monkeypatch):
     def fetch(src, token, branch_tips=False):
-        if src["repository"] == "tfcollins/tick":
+        if src["repository"] == "tfcollinsinc/tick":
             raise OSError("HTTP Error 404: Not Found")
         return HOPCAP
     monkeypatch.setattr(mod, "fetch_manifest", fetch)
