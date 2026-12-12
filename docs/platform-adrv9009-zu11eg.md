@@ -69,7 +69,14 @@ path, and the hopcap application.
   private repository): validated in vrt49 CI on an opt-in `IIOD_UDP_ENABLE=1`
   image over the 10G SFP+, RX0 I/Q at 245.76 MSPS (7.86 Gb/s), DAQIRI socket
   engine, MTU 1500 (runs 47319545720 and 47409843118). Raw DPDK/ibverbs
-  engines and MTU 9000 are not qualified.
+  engines and MTU 9000 are not qualified. Known intermittent: the push run of
+  the UDP image's workflow, `hdl-corundum-iiod-udp.yml`, on vrt49 main
+  `b3dff12` ([48746339908](https://github.com/tfcollins/vrt49/actions/runs/48746339908))
+  failed `ramp_60s` because the host ran out of free receive blocks; the
+  framer dropped nothing and the cause is not established
+  ([vrt49#127](https://github.com/tfcollins/vrt49/issues/127), open). The
+  nightly judges this row by that workflow, so it reports the row red until a
+  later main run passes.
 - **hopcap, end to end**: Tick fires the FHM GPIO; `vrt49_fhm_hop_ctrl`
   closes sample admission, waits a settle delay, emits a hardware
   Context packet carrying the hop frequency and epoch, then opens a

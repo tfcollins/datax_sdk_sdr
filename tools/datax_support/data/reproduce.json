@@ -25,10 +25,7 @@
     "vrt49/hdl-corundum.yml": {
       "repository": "tfcollins/vrt49",
       "command": "gh workflow run hdl-corundum.yml -R tfcollins/vrt49",
-      "needs": "the lab's Vivado runner and place tron",
-      "per_feature": {
-        "daqiri-udp-pl": "gh workflow run hdl-corundum.yml -R tfcollins/vrt49 -f iiod-udp-enable=true"
-      }
+      "needs": "the lab's Vivado runner and place tron"
     },
     "vrt49/hdl-corundum-iiod-udp.yml": {
       "repository": "tfcollins/vrt49",
@@ -38,9 +35,6 @@
     "vrt49/hdl-adrv9361-sfp.yml": {
       "repository": "tfcollins/vrt49",
       "command": "gh workflow run hdl-adrv9361-sfp.yml -R tfcollins/vrt49",
-      "per_feature": {
-        "daqiri-udp-pl": "gh workflow run hdl-adrv9361-sfp.yml -R tfcollins/vrt49 -f iiod-udp-enable=true"
-      },
       "needs": "the lab's Vivado runner and place lablp"
     },
     "vrt49/hdl-adrv9361-sfp-iiod-udp.yml": {
